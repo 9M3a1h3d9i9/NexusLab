@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusLab | آکادمی آنلاین هوش مصنوعی، علوم داده و آموزش تعاملی</title>
+  <style>
+    :root {
+      color-scheme: light;
+      /* Coursera-inspired Crisp Official Palette + Editorial Warmth */
+      --bg: #FFFFFF;
+      --bg-subtle: #F5F7FA;
+      --bg-cream: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #1F1F1F;
+      --ink-muted: #5B6770;
+      --line: #E1E5EB;
+      --line-strong: #C9D1DC;
+
+      --brand: #0056D2;
+      --brand-hover: #00419E;
+      --brand-soft: #EBF2FC;
+      --brand-border: rgba(0, 86, 210, 0.22);
+
+      --emerald: #0E7A5F;
+      --emerald-soft: #E6F4F0;
+      --navy: #0F172A;
+      --gold: #D97706;
+      --gold-soft: #FEF3C7;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font: "Vazirmatn", "IRANSansX", "Dana", "Estedad", "Shabnam", "Segoe UI", Tahoma, system-ui, sans-serif;
+      --mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0B1120;
+      --bg-subtle: #11192C;
+      --bg-cream: #131B2E;
+      --surface: #151F35;
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --line: #23304A;
+      --line-strong: #334366;
+
+      --brand: #4C9AFF;
+      --brand-hover: #70B0FF;
+      --brand-soft: rgba(76, 154, 255, 0.14);
+      --brand-border: rgba(76, 154, 255, 0.32);
+
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --navy: #070B14;
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.50);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ===== TOP ANNOUNCEMENT BAR ===== */
+    .announce-bar {
+      background: var(--navy);
+      color: #F8FAFC;
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+    }
+    .announce-bar a {
+      color: #93C5FD;
+      text-decoration: underline;
+      margin-right: 0.4rem;
+    }
+
+    /* ===== COURSERA-STYLE NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .search-bar {
+      flex: 1;
+      max-width: 400px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 0.25rem 0.35rem 0.25rem 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .search-bar:focus-within {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+      background: var(--surface);
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.88rem;
+      outline: none;
+      padding: 0.35rem 0.5rem;
+    }
+    .search-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: var(--brand);
+      color: #FFFFFF;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      height: 38px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 42px;
+      padding: 0.5rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand);
+      background: var(--surface);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .btn:hover { background: var(--brand-soft); }
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      border-color: var(--brand-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+    .btn-emerald:hover { opacity: 0.92; }
+
+    /* ===== HERO (COURSERA SPLIT) ===== */
+    .hero {
+      background: linear-gradient(125deg, var(--brand-soft) 0%, var(--bg) 60%, var(--bg-subtle) 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 3.4rem 0 3rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--surface);
+      border: 1px solid var(--brand-border);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--brand); }
+    .hero p {
+      margin: 0 0 1.6rem;
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      margin-top: 1.8rem;
+      padding-top: 1.3rem;
+      border-top: 1px solid var(--line);
+    }
+    .h-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .h-stat span { font-size: 0.8rem; color: var(--ink-muted); }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .avatar-sq {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .hero-card-list {
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .hc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+    }
+
+    /* ===== TRUST STRIP ===== */
+    .trust-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--line);
+      padding: 1.4rem 0;
+    }
+    .trust-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+    }
+
+    /* ===== SECTIONS ===== */
+    section.block { padding: 3.4rem 0; }
+    section.block.alt { background: var(--bg-subtle); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+    }
+    .sec-sub {
+      margin: 0.3rem 0 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+    .pill-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .pill-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .pill-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #0B1120;
+    }
+
+    /* ===== COURSERA COURSE CARDS ===== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
+      gap: 1.25rem;
+    }
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.2s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-border);
+    }
+    .c-thumb {
+      height: 122px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+    .c-thumb::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      left: -25px;
+      bottom: -35px;
+    }
+    .c-thumb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .c-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.18rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0F172A;
+    }
+    .c-icon { font-size: 1.55rem; position: relative; z-index: 1; }
+    .c-provider {
+      font-size: 0.76rem;
+      font-weight: 700;
+      opacity: 0.92;
+      position: relative;
+      z-index: 1;
+    }
+
+    .c-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.45rem;
+    }
+    .c-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .c-desc {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .c-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+    .stars { color: var(--gold); font-weight: 900; }
+    .c-rating-num { font-weight: 800; color: var(--ink); }
+    .c-students { color: var(--ink-muted); }
+    .c-meta {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .c-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.85rem 1.1rem;
+      border-top: 1px solid var(--line);
+      background: var(--bg-subtle);
+    }
+    .c-price {
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--ink);
+      direction: ltr;
+    }
+    .c-price-old {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      margin-left: 0.35rem;
+      direction: ltr;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 1.2rem;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .review-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+    .rev-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .rev-name { font-weight: 800; font-size: 0.88rem; display: block; }
+    .rev-course { font-size: 0.76rem; color: var(--ink-muted); }
+
+    /* ===== RESEARCH & BOOKING ===== */
+    .bento-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .r-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      border-right: 3.5px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+    }
+    .r-item strong { display: block; font-size: 0.94rem; }
+    .r-item span { font-size: 0.83rem; color: var(--ink-muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 42px;
+    }
+    .booking-output {
+      margin-top: 1rem;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(14, 122, 95, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      display: none;
+    }
+    .booking-output.open { display: block; }
+    .booking-output pre {
+      margin: 0.4rem 0 0.8rem;
+      white-space: pre-wrap;
+      font-family: var(--font);
+      font-size: 0.86rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 3rem 0 2rem;
+      font-size: 0.86rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 1.8rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    footer h4 { color: #FFFFFF; margin: 0 0 0.75rem; font-size: 0.95rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+    footer a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom {
+      padding-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    /* ===== ACCESS MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal h3 { margin: 0.35rem 0 0.35rem; font-size: 1.15rem; font-weight: 900; }
+    .modal p { margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-muted); }
+    .pw-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      direction: ltr;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .pw-error {
+      min-height: 1.35em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #DC2626;
+      margin: 0.4rem 0 0.7rem;
+      text-align: center;
+    }
+    .modal-actions { display: flex; gap: 0.5rem; }
+    .modal-actions .btn { flex: 1; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .bento-2, .footer-grid { grid-template-columns: 1fr; }
+      .nav-links, .search-bar { display: none; }
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce-bar">
+    🎓 ثبت‌نام ترم جدید کارگاه‌های هوش مصنوعی، پایتون و هندسه دهم آغاز شد — همراه با مکمل تعاملی و گواهی پایان دوره.
+    <a href="#courses">مشاهده همه دوره‌ها ←</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">N</span>
+        <span>NexusLab</span>
+      </a>
+
+      <div class="search-bar" role="search">
+        <input type="text" id="searchInput" placeholder="جست‌وجو در دوره‌ها (مثلاً: Python, AI, RAG, هندسه)..." oninput="renderCourses()" />
+        <button type="button" class="search-btn" aria-label="جست‌وجو" onclick="renderCourses()">🔍</button>
+      </div>
+
+      <nav class="nav-links" aria-label="منوی اصلی">
+        <a href="#courses">دوره‌ها</a>
+        <a href="#reviews">نظرات دانشجویان</a>
+        <a href="#research">پژوهش و AI</a>
+        <a href="#booking">ثبت پروژه</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙 تاریک</button>
+        <a href="#courses" class="btn btn-primary" style="min-height:38px; padding:0 0.95rem; font-size:0.84rem;">ورود به کلاس</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">✦ پلتفرم تخصصی آموزش تعاملی، هوش مصنوعی و مهندسی نرم‌افزار</span>
+          <h1>مهارت‌های پرتقاضای <span>عصر هوش مصنوعی</span> را پروژه‌محور یاد بگیرید</h1>
+          <p>
+            در <strong>NexusLab</strong> هر دوره به‌صورت تعاملی، با آزمایشگاه‌های بصری، پروژه‌های واقعی گیت‌هاب و راهنمای گام‌به‌گام طراحی شده است تا از پایه تا سطح پژوهش و بازار کار پیش بروید.
+          </p>
+          <div class="hero-cta">
+            <a href="#courses" class="btn btn-primary" style="min-height:48px; padding:0 1.6rem;">کاوش در دوره‌ها (۱۲ دوره فعال)</a>
+            <a href="#booking" class="btn" style="min-height:48px; padding:0 1.4rem;">رزرو مشاوره و پروژه</a>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><strong>۱۲</strong><span>دوره و مسیر یادگیری</span></div>
+            <div class="h-stat"><strong>۴.۹ / ۵</strong><span>میانگین رضایت فراگیران</span></div>
+            <div class="h-stat"><strong>+۹۵</strong><span>فراگیر در دوره‌ها</span></div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <div class="avatar-sq">MS</div>
+            <div>
+              <strong style="display:block; font-size:1.05rem;">محمد مهدی شفیقی</strong>
+              <span style="font-size:0.82rem; color:var(--brand); font-weight:700;">مهندس هوش مصنوعی و مدرس دانشگاه/آکادمی</span>
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">
+            کارشناسی ارشد هوش مصنوعی (دانشگاه شاهد) و کارشناسی علوم کامپیوتر (دانشگاه گیلان). پژوهشگر حوزه‌های Graph Neural Networks و Deep Reinforcement Learning.
+          </p>
+          <div class="hero-card-list">
+            <div class="hc-row"><span>💻 آزمایشگاه‌های تعاملی</span><strong style="color:var(--emerald);">HTML / SVG / Python</strong></div>
+            <div class="hc-row"><span>🧠 پروژه‌های هوش مصنوعی</span><strong style="color:var(--brand);">LLMs • RAG • Agents</strong></div>
+            <div class="hc-row"><span>🎓 پشتیبانی کلاس</span><strong>آنلاین + گزارش پیشرفت</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <span>فناوری‌ها و ابزارهای آموزش‌داده‌شده در دوره‌ها:</span>
+        <div class="trust-badges">
+          <span>Python</span>
+          <span>PyTorch</span>
+          <span>LangGraph</span>
+          <span>Hugging Face</span>
+          <span>FastAPI</span>
+          <span>Docker</span>
+          <span>GNN / RL</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COURSES CATALOG -->
+    <section id="courses" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">دوره‌های تخصصی و مسیرهای یادگیری</h2>
+            <p class="sec-sub">قیمت‌گذاری شفاف، محتوای به‌روز و دسترسی اختصاصی برای هر کلاس.</p>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="courseFilters">
+          <button type="button" class="pill-btn active" data-filter="all" onclick="filterCourses('all')">همه دوره‌ها (۱۲)</button>
+          <button type="button" class="pill-btn" data-filter="math" onclick="filterCourses('math')">ریاضی و هندسه</button>
+          <button type="button" class="pill-btn" data-filter="foundations" onclick="filterCourses('foundations')">پایه و برنامه‌نویسی</button>
+          <button type="button" class="pill-btn" data-filter="genai" onclick="filterCourses('genai')">Generative AI و Agentها</button>
+          <button type="button" class="pill-btn" data-filter="research" onclick="filterCourses('research')">تحصیلات تکمیلی و پژوهش</button>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="reviews" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">تجربه فراگیران در NexusLab</h2>
+            <p class="sec-sub">بازخورد دانش‌آموزان و دانشجویانی که با روش تعاملی و پروژه‌محور پیش رفته‌اند.</p>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-text">«کلاس خصوصی حسابان و هندسه با جزوه‌های تعاملی و گزارش پیشرفت بعد از هر جلسه باعث شد دقیقاً روی نقاط ضعفم کار کنم و استرس امتحانم کم بشه.»</p>
+            <div class="reviewer">
+              <div class="rev-avatar">س‌ر</div>
+              <div>
+                <span class="rev-name">سارا رضایی</span>
+                <span class="rev-course">تدریس خصوصی ریاضیات متوسطه دوم • ★★★★★</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-text">«کلاس پایتون و هوش مصنوعی مقدماتی خیلی منظم و پروژه‌محور بود. بدون این‌که خسته‌کننده بشه، تونستم اولین پروژه خودم رو روی گیت‌هاب بذارم.»</p>
+            <div class="reviewer">
+              <div class="rev-avatar">آ‌م</div>
+              <div>
+                <span class="rev-name">آرمین محمدی</span>
+                <span class="rev-course">مبانی پایتون برای نوجوانان • ★★★★★</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-text">«بخش RAG و ایجنت‌های هوش مصنوعی برای پروژه ارشدم فوق‌العاده کاربردی بود. کدها تمیز، قابل اجرا و مستقیماً روی داده واقعی تست شدند.»</p>
+            <div class="reviewer">
+              <div class="rev-avatar">ن‌ک</div>
+              <div>
+                <span class="rev-name">نگین کریمی</span>
+                <span class="rev-course">مهندسی LLM، RAG و AI Agents • ★★★★★</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & BOOKING -->
+    <section id="research" class="block">
+      <div class="container bento-2">
+        <div class="panel">
+          <h2 class="sec-title" style="font-size:1.45rem;">پژوهش و مشاوره تخصصی (R&amp;D)</h2>
+          <p class="sec-sub">همکاری علمی در شبیه‌سازی، پیاده‌سازی مقاله و پروژه‌های هوش مصنوعی و بهینه‌سازی.</p>
+          <div class="r-item">
+            <strong>بهینه‌سازی شبکه و O-RAN / Near-RT RIC</strong>
+            <span>GraphSAGE، یادگیری تقویتی عمیق (PPO) و برش‌های گراف (Gomory-Hu / Picard).</span>
+          </div>
+          <div class="r-item">
+            <strong>طراحی پلتفرم‌های آموزشی تعاملی (EdTech)</strong>
+            <span>ساخت جزوه‌های زنده، آزمایشگاه‌های SVG و آزمون‌سازهای فراشناختی.</span>
+          </div>
+          <div class="r-item">
+            <strong>توسعه سیستم‌های LLM و RAG اختصاصی</strong>
+            <span>راه‌اندازی دستیارهای دانش‌محور روی اسناد فارسی و انگلیسی با FastAPI و Docker.</span>
+          </div>
+        </div>
+
+        <div class="panel" id="booking">
+          <h2 class="sec-title" style="font-size:1.45rem;">ثبت پروژه، مشاوره یا رزرو کلاس</h2>
+          <p class="sec-sub">مشخصات را وارد کنید تا پیام آماده ارسال به تلگرام یا ایمیل ساخته شود.</p>
+
+          <form class="form-grid" onsubmit="generateBookingSummary(event)">
+            <div class="field">
+              <label for="bName">نام و نام خانوادگی</label>
+              <input id="bName" type="text" required placeholder="مثلاً: رضا احمدی" />
+            </div>
+            <div class="field">
+              <label for="bType">موضوع درخواست</label>
+              <select id="bType">
+                <option value="ثبت‌نام در یکی از دوره‌های آکادمی">ثبت‌نام در دوره‌ها</option>
+                <option value="تدریس خصوصی ریاضیات متوسطه دوم (دهم)">تدریس خصوصی ریاضی/هندسه دهم (پایه $15/hr - توافقی)</option>
+                <option value="تدریس خصوصی ریاضیات متوسطه دوم (یازدهم)">تدریس خصوصی حسابان/هندسه/آمار یازدهم (توافقی)</option>
+                <option value="تدریس خصوصی ریاضیات متوسطه دوم (دوازدهم)">تدریس خصوصی حسابان/هندسه/گسسته/ریاضی تجربی دوازدهم (توافقی)</option>
+                <option value="ساخت ابزار آموزشی / وب‌اپ اختصاصی">ساخت ابزار آموزشی / وب‌اپ</option>
+                <option value="همکاری پژوهشی / پروژه هوش مصنوعی">همکاری پژوهشی / پروژه AI</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="bDesc">توضیح کوتاه یا هدف شما</label>
+              <textarea id="bDesc" rows="3" placeholder="نام دوره، زمان پیشنهادی یا شرح کوتاه پروژه..."></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary" style="width:100%;">آماده‌سازی پیام درخواست</button>
+            </div>
+          </form>
+
+          <div class="booking-output" id="bookingOutput">
+            <strong>✅ متن درخواست شما آماده است:</strong>
+            <pre id="bookingText"></pre>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-emerald" onclick="copyBooking()">کپی متن</button>
+              <a class="btn" href="https://t.me/Mahdi_M_N_sh" target="_blank" rel="noopener noreferrer">ارسال در تلگرام</a>
+              <a class="btn" href="mailto:mahdics313@gmail.com">ارسال با ایمیل</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 style="font-size:1.25rem; color:#93C5FD;">NexusLab</h4>
+          <p style="margin:0; line-height:1.7;">آکادمی آنلاین آموزش تعاملی هوش مصنوعی، برنامه‌نویسی و علوم ریاضی. طراحی و مدیریت توسط محمد مهدی شفیقی (همکار مؤسسه نیک‌نامان آموزش ورتا).</p>
+        </div>
+        <div>
+          <h4>مسیرهای آموزشی</h4>
+          <ul>
+            <li><a href="#courses">هندسه و ریاضی دبیرستان</a></li>
+            <li><a href="#courses">پایتون و AI برای نوجوانان</a></li>
+            <li><a href="#courses">Generative AI و Agents</a></li>
+            <li><a href="#courses">تحصیلات تکمیلی و پژوهش</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="#reviews">نظرات دانشجویان</a></li>
+            <li><a href="#research">حوزه‌های پژوهشی</a></li>
+            <li><a href="#booking">ثبت سفارش پروژه</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ارتباط مستقیم</h4>
+          <ul>
+            <li><a href="https://t.me/Mahdi_M_N_sh" target="_blank" rel="noopener noreferrer" dir="ltr">@Mahdi_M_N_sh</a></li>
+            <li><a href="mailto:mahdics313@gmail.com" dir="ltr">mahdics313@gmail.com</a></li>
+            <li><a href="tel:09119459262" dir="ltr">09119459262</a></li>
+            <li><a href="https://github.com/9M3a1h3d9i9" target="_blank" rel="noopener noreferrer" dir="ltr">GitHub Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NexusLab — تمامی حقوق محفوظ است.</span>
+        <span dir="ltr">9m3a1h3d9i9.github.io/NexusLab</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ACCESS MODAL -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <span class="c-badge" style="background:var(--brand-soft); color:var(--brand);">ورود به کلاس</span>
+      <h3 id="modalTitle">نام دوره</h3>
+      <p id="modalDesc">برای دسترسی به محیط تعاملی این دوره، کد کلاس را وارد کنید.</p>
+      <form onsubmit="verifyAccess(event)">
+        <input type="password" id="pwInput" class="pw-input" placeholder="Access Code" autocomplete="off" required />
+        <div class="pw-error" id="pwError"></div>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">ورود به دوره ←</button>
+          <button type="button" class="btn" onclick="closeModal()">انصراف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_HASHES = {
+      geometry: "3ce2c69371430ec7e5c7369baecc90cb61d1f74ecc28bb783ad0a81827f91418",
+      admin: "d8a61c7f56c42b3b34f2257930f0f6aa0492692c416e48cb2b5d1905a10ddeaf"
+    };
+
+    const COURSES = [
+      {
+        id: "geo-workbook",
+        title: "هندسه (۱) دهم — بسته خودآموز و تثبیت",
+        provider: "NexusLab • دوره جدید",
+        desc: "آموزش کامل فصل ۱ و ۲ با ۶ درس، آزمایشگاه‌های تعاملی SVG، اثبات قدم‌به‌گام و خطایابی.",
+        href: "courses/geometry10-workbook.html",
+        cat: ["math"],
+        badge: "جدید",
+        grad: "linear-gradient(135deg, #0E7A5F, #134E4A)",
+        icon: "📐",
+        rating: "",
+        students: "",
+        level: "پایه دهم • ۶ درس • فصل ۱ و ۲",
+        price: "",
+        oldPrice: "",
+        isNewNoPrice: true,
+        access: "geometry"
+      },
+      {
+        id: "geo-exam",
+        title: "هندسه (۱) دهم — آزمونک و شبیه‌ساز ۲۰ نمره",
+        provider: "NexusLab • دوره جدید",
+        desc: "۲۴ فلش‌کارت لایتنر، آزمونک فراشناختی با تشخیص تله‌های ذهنی و شبیه‌ساز تشریحی با ریزبارم.",
+        href: "courses/geometry10-exam.html",
+        cat: ["math"],
+        badge: "جدید",
+        grad: "linear-gradient(135deg, #1E3A8A, #0056D2)",
+        icon: "🎯",
+        rating: "",
+        students: "",
+        level: "پایه دهم • ۲۴ کارت • شبیه‌ساز نوبت اول",
+        price: "",
+        oldPrice: "",
+        isNewNoPrice: true,
+        access: "geometry"
+      },
+      {
+        id: "python-teens",
+        title: "مبانی و مقدمات پایتون برای نوجوانان",
+        provider: "NexusLab • کارگاه عملی",
+        desc: "یادگیری الگوریتم، متغیرها، شرط، حلقه و ساخت مینی‌پروژه‌های جذاب در ۱۲ جلسه.",
+        href: "courses/python-teens.html",
+        cat: ["foundations"],
+        badge: "محبوب",
+        grad: "linear-gradient(135deg, #0F766E, #0369A1)",
+        icon: "🐍",
+        rating: "4.9",
+        students: "۱۶",
+        level: "مقدماتی • ۱۲ جلسه",
+        price: "$24",
+        oldPrice: "$35",
+        access: "admin"
+      },
+      {
+        id: "ai-teens",
+        title: "هوش مصنوعی مقدماتی برای دانش‌آموزان",
+        provider: "NexusLab • Youth AI",
+        desc: "آشنایی شهودی با یادگیری ماشین، طبقه‌بندی داده‌ها و ساخت اولین مدل ساده بدون پیش‌نیاز سنگین.",
+        href: "courses/ai-teens.html",
+        cat: ["foundations"],
+        badge: "جدید",
+        grad: "linear-gradient(135deg, #4338CA, #6D28D9)",
+        icon: "🤖",
+        rating: "4.8",
+        students: "۱۱",
+        level: "مقدماتی • ۱۰ جلسه",
+        price: "$29",
+        oldPrice: "$42",
+        access: "admin"
+      },
+      {
+        id: "private-tutoring",
+        title: "تدریس خصوصی ریاضیات متوسطه دوم (دهم، یازدهم، دوازدهم)",
+        provider: "NexusLab • 1-on-1",
+        desc: "ریاضی (۱)، حسابان (۱ و ۲)، هندسه (۱، ۲ و ۳)، آمار و احتمال، ریاضیات گسسته و ریاضی تجربی همراه با مکمل تعاملی.",
+        href: "courses/private-tutoring.html",
+        cat: ["math", "foundations"],
+        badge: "ظرفیت محدود",
+        grad: "linear-gradient(135deg, #1E293B, #334155)",
+        icon: "🧑‍🏫",
+        rating: "5.0",
+        students: "۷",
+        level: "متوسطه دوم • آنلاین / حضوری",
+        price: "$15/hr",
+        oldPrice: "",
+        priceNote: "توافقی (بر اساس صلاحدید مدرس)",
+        access: "admin"
+      },
+      {
+        id: "prompt-eng",
+        title: "مهندسی پرامپت و کار حرفه‌ای با AI",
+        provider: "NexusLab • مهارت عصر AI",
+        desc: "اصول استفاده هوشمند از ابزارهای هوش مصنوعی برای پژوهش، خلاصه‌سازی، کدنویسی و افزایش بهره‌وری.",
+        href: "courses/prompt-engineering.html",
+        cat: ["genai"],
+        badge: "پرتقاضا",
+        grad: "linear-gradient(135deg, #9A3412, #C2410C)",
+        icon: "✨",
+        rating: "4.9",
+        students: "۱۴",
+        level: "همه سطوح • ۸ جلسه",
+        price: "$19",
+        oldPrice: "$29",
+        access: "admin"
+      },
+      {
+        id: "llm-rag-agents",
+        title: "ساخت سیستم‌های LLM، RAG و AI Agents",
+        provider: "NexusLab • Pro Track",
+        desc: "طراحی چت‌بات‌های دانش‌محور، Vector Databases و ایجنت‌های خودمختار با LangGraph و Python.",
+        href: "courses/llm-rag-agents.html",
+        cat: ["genai", "research"],
+        badge: "ترند ۲۰۲۶",
+        grad: "linear-gradient(135deg, #0056D2, #312E81)",
+        icon: "🧠",
+        rating: "4.9",
+        students: "۸",
+        level: "پیشرفته • ۱۶ جلسه",
+        price: "$49",
+        oldPrice: "$79",
+        access: "admin"
+      },
+      {
+        id: "pytorch-dl",
+        title: "یادگیری عمیق کاربردی با PyTorch",
+        provider: "NexusLab • Deep Learning",
+        desc: "پیاده‌سازی شبکه‌های عصبی، CNN، Attention و Transformer از صفر تا آموزش روی GPU.",
+        href: "courses/pytorch-deep-learning.html",
+        cat: ["research", "foundations"],
+        badge: "تخصصی",
+        grad: "linear-gradient(135deg, #B91C1C, #7F1D1D)",
+        icon: "🔥",
+        rating: "4.9",
+        students: "۶",
+        level: "متوسط تا پیشرفته",
+        price: "$45",
+        oldPrice: "$69",
+        access: "admin"
+      },
+      {
+        id: "gnn-drl",
+        title: "شبکه‌های عصبی گراف (GNN) و یادگیری تقویتی",
+        provider: "NexusLab • Research Lab",
+        desc: "مناسب تحصیلات تکمیلی و مقاله‌نویسی: GraphSAGE، PPO و بهینه‌سازی سیستم‌های شبکه‌ای و مخابراتی.",
+        href: "courses/gnn-drl-research.html",
+        cat: ["research"],
+        badge: "پژوهشی",
+        grad: "linear-gradient(135deg, #4C1D95, #1E1B4B)",
+        icon: "🕸️",
+        rating: "5.0",
+        students: "۵",
+        level: "ارشد و دکتری",
+        price: "$59",
+        oldPrice: "$89",
+        access: "admin"
+      },
+      {
+        id: "mlops-deploy",
+        title: "MLOps، FastAPI و استقرار مدل‌های AI",
+        provider: "NexusLab • Engineering",
+        desc: "تبدیل نوت‌بوک‌های تحقیقاتی به APIهای واقعی با FastAPI، Docker و مانیتورینگ مدل در پروداکشن.",
+        href: "courses/mlops-fastapi-docker.html",
+        cat: ["genai", "research"],
+        badge: "بازار کار",
+        grad: "linear-gradient(135deg, #065F46, #064E3B)",
+        icon: "🚀",
+        rating: "4.8",
+        students: "۶",
+        level: "متوسط • ۱۲ جلسه",
+        price: "$39",
+        oldPrice: "$59",
+        access: "admin"
+      },
+      {
+        id: "math-for-ai",
+        title: "ریاضیات کاربردی برای هوش مصنوعی و ML",
+        provider: "NexusLab • Foundations",
+        desc: "جبر خطی، احتمال و آمار، و بهینه‌سازی مورد نیاز برای درک عمیق مقالات یادگیری ماشین.",
+        href: "courses/math-for-ai.html",
+        cat: ["math", "research"],
+        badge: "پایه پژوهشی",
+        grad: "linear-gradient(135deg, #0284C7, #075985)",
+        icon: "∑",
+        rating: "4.9",
+        students: "۹",
+        level: "کارشناسی و ارشد",
+        price: "$34",
+        oldPrice: "$49",
+        access: "admin"
+      },
+      {
+        id: "computer-vision",
+        title: "بینایی ماشین و سگمنتیشن پزشکی",
+        provider: "NexusLab • Applied AI",
+        desc: "پردازش تصویر و سگمنتیشن معنایی با مدل‌های مدرن (U-Net / Vision Transformers) روی دیتاست‌های علمی.",
+        href: "courses/computer-vision-segmentation.html",
+        cat: ["research", "genai"],
+        badge: "پروژه‌محور",
+        grad: "linear-gradient(135deg, #7C2D12, #431407)",
+        icon: "👁️",
+        rating: "4.8",
+        students: "۵",
+        level: "پیشرفته • ۱۲ جلسه",
+        price: "$49",
+        oldPrice: "$75",
+        access: "admin"
+      }
+    ];
+
+    let activeCourse = null;
+    let currentFilter = "all";
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = COURSES.filter(c => {
+        const matchCat = currentFilter === "all" || c.cat.includes(currentFilter);
+        const matchQ = !q || (c.title + " " + c.desc + " " + c.provider + " " + c.level).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2.5rem; background:var(--bg-subtle); border-radius:12px; color:var(--ink-muted);">دوره‌ای با این جست‌وجو پیدا نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="course-card">
+          <div class="c-thumb" style="background:${c.grad};">
+            <div class="c-thumb-top">
+              <span class="c-badge">${c.badge}</span>
+              <span class="c-icon">${c.icon}</span>
+            </div>
+            <div class="c-provider">${c.provider}</div>
+          </div>
+          <div class="c-body">
+            <h3 class="c-title">${c.title}</h3>
+            <p class="c-desc">${c.desc}</p>
+            ${c.rating && c.students ? `
+            <div class="c-rating">
+              <span class="c-rating-num">${c.rating}</span>
+              <span class="stars">★★★★★</span>
+              <span class="c-students">(${c.students} فراگیر)</span>
+            </div>` : `
+            <div class="c-rating">
+              <span class="c-badge" style="background:var(--emerald-soft); color:var(--emerald);">✦ دوره جدید</span>
+            </div>`}
+            <div class="c-meta">${c.level}</div>
+          </div>
+          <div class="c-foot">
+            <div>
+              ${c.price ? `<span class="c-price">${c.price}</span>` : `<span style="font-size:0.82rem; font-weight:700; color:var(--emerald);">دسترسی با کد کلاس</span>`}
+              ${c.oldPrice ? `<span class="c-price-old">${c.oldPrice}</span>` : ``}
+              ${c.priceNote ? `<div style="font-size:0.72rem; color:var(--ink-muted); font-weight:600;">${c.priceNote}</div>` : ``}
+            </div>
+            <button type="button" class="btn btn-primary" style="min-height:36px; padding:0.35rem 0.9rem; font-size:0.82rem;" onclick="openGate('${c.id}')">
+              ورود به دوره ←
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterCourses(filter) {
+      currentFilter = filter;
+      document.querySelectorAll("#courseFilters .pill-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === filter);
+      });
+      renderCourses();
+    }
+
+    function openGate(courseId) {
+      activeCourse = COURSES.find(c => c.id === courseId);
+      if (!activeCourse) return;
+      document.getElementById("modalTitle").textContent = activeCourse.title;
+      document.getElementById("modalDesc").textContent =
+        "برای دسترسی به محیط تعاملی این دوره، کد دسترسی اختصاصی خود را وارد کنید.";
+      document.getElementById("pwInput").value = "";
+      document.getElementById("pwError").textContent = "";
+      document.getElementById("authModal").classList.add("open");
+      setTimeout(() => document.getElementById("pwInput").focus(), 80);
+    }
+
+    function closeModal() {
+      document.getElementById("authModal").classList.remove("open");
+      activeCourse = null;
+    }
+
+    async function sha256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyAccess(ev) {
+      ev.preventDefault();
+      if (!activeCourse) return;
+      const val = document.getElementById("pwInput").value.trim();
+      const errEl = document.getElementById("pwError");
+      try {
+        const hashed = await sha256(val);
+        const allowed =
+          activeCourse.access === "geometry"
+            ? (hashed === ACCESS_HASHES.geometry || hashed === ACCESS_HASHES.admin)
+            : (hashed === ACCESS_HASHES.admin);
+        if (allowed) {
+          window.location.href = activeCourse.href;
+        } else {
+          errEl.textContent = "کد دسترسی نادرست است. دوباره تلاش کنید.";
+        }
+      } catch (e) {
+        errEl.textContent = "خطا در بررسی کد در این مرورگر.";
+      }
+    }
+
+    function generateBookingSummary(ev) {
+      ev.preventDefault();
+      const name = document.getElementById("bName").value.trim();
+      const type = document.getElementById("bType").value;
+      const desc = document.getElementById("bDesc").value.trim() || "درخواست هماهنگی اولیه";
+      const txt =
+`سلام جناب شفیقی،
+از طریق آکادمی NexusLab درخواست ثبت کرده‌ام:
+• نام: ${name}
+• موضوع: ${type}
+• توضیحات: ${desc}`;
+      document.getElementById("bookingText").textContent = txt;
+      document.getElementById("bookingOutput").classList.add("open");
+    }
+
+    function copyBooking() {
+      const txt = document.getElementById("bookingText").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      }
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = t === "dark" ? "☀️ روشن" : "🌙 تاریک";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("nexuslab_theme", next); } catch (e) {}
+    }
+
+    document.getElementById("authModal").addEventListener("click", (e) => {
+      if (e.target.id === "authModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    (function init() {
+      try {
+        const saved = localStorage.getItem("nexuslab_theme");
+        if (saved === "dark" || saved === "light") applyTheme(saved);
+      } catch (e) {}
+      renderCourses();
+    })();
+  </script>
+</body>
+</html>
