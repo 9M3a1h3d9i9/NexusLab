@@ -1,0 +1,3086 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>آزمونک، شبیه‌ساز ۲۰ نمره‌ای و فلش‌کارت هوشمند هندسه (۱) دهم</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Editorial Light Palette (Requested + Haven Structure) */
+      --background: #FAF7F2;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F2ECF8;
+      --surface-container-high: #EAE2F3;
+      --surface-warm: #FDF8ED;
+      --surface-sage: #EAF3EF;
+      --surface-rose: #FCEFEE;
+
+      --on-surface: #251E38;
+      --on-surface-variant: #5A5170;
+
+      --outline: #D6CEE3;
+      --outline-variant: #E7E0F0;
+
+      --primary: #5D4E9C;
+      --on-primary: #FFFFFF;
+      --primary-container: #EDE8F8;
+      --on-primary-container: #3D3170;
+
+      --secondary: #2A7860;
+      --on-secondary: #FFFFFF;
+      --tertiary: #C5625A;
+      --error: #B5463E;
+      --on-error: #FFFFFF;
+
+      --positive: #2A7860;
+      --warning: #B77922;
+      --warning-text: #7D5011;
+      --warning-border: #E8C57B;
+
+      --data-1: #5D4E9C;
+      --data-2: #2A7860;
+      --data-3: #C5625A;
+      --data-4: #B77922;
+      --data-context: #DDD6EA;
+
+      --focus: #5D4E9C;
+
+      /* Typography */
+      --font-body: "Vazirmatn", "IRANSansX", "Dana", "Estedad", "Shabnam", "Segoe UI", "Noto Sans Arabic", "Tahoma", system-ui, sans-serif;
+      --font-headline: var(--font-body);
+      --font-label: var(--font-body);
+      --font-mono: "JetBrains Mono", "Consolas", monospace;
+
+      --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & Rules */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: 0 2px 10px rgba(37, 30, 56, 0.04);
+      --print-bg: #FFFFFF;
+      --print-fg: #000000;
+      --print-border: #CCCCCC;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 480ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #151220;
+      --surface-container-low: #1F1B2E;
+      --surface-container: #27223B;
+      --surface-container-high: #332C4D;
+      --surface-warm: #2B241A;
+      --surface-sage: #182C26;
+      --surface-rose: #331E21;
+
+      --on-surface: #F3EFFA;
+      --on-surface-variant: #BDB5D2;
+
+      --outline: #473E63;
+      --outline-variant: #342D4B;
+
+      --primary: #A99AE8;
+      --on-primary: #151220;
+      --primary-container: #332A59;
+      --on-primary-container: #EAE4FC;
+
+      --secondary: #5CC4A3;
+      --on-secondary: #10261F;
+      --tertiary: #E68A82;
+      --error: #F08E86;
+      --on-error: #261211;
+
+      --positive: #5CC4A3;
+      --warning: #E5A94E;
+      --warning-text: #F5CE87;
+      --warning-border: #785826;
+
+      --data-1: #A99AE8;
+      --data-2: #5CC4A3;
+      --data-3: #E68A82;
+      --data-4: #E5A94E;
+      --data-context: #3D3558;
+      --focus: #A99AE8;
+      --elevation: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.78;
+      letter-spacing: 0;
+      text-transform: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: 1.6;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-mono), var(--font-body);
+      font-size: 0.94em;
+      padding: 0 0.2em;
+      font-weight: 600;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kicker {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .app-title {
+      margin: 0;
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .app-title strong {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-warm);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      font-size: var(--label-size);
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-container); }
+
+    /* Navigation Tabs */
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .tab-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common Panels & Buttons */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+    }
+    .panel-title {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .panel-subtitle {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--primary); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) { opacity: 0.92; background: var(--secondary); }
+
+    .btn-danger {
+      background: var(--surface-rose);
+      border-color: var(--tertiary);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--tertiary); color: var(--on-error); }
+
+    .btn-warning {
+      background: var(--surface-warm);
+      border-color: var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .chip {
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover { background: var(--surface-container); color: var(--on-surface); }
+    .chip.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Dashboard Grid */
+    .dash-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(0, 1.7fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .ring-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-md);
+    }
+    .ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-center {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-pct {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .ring-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .kpi-mini {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .kpi-mini-val {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .kpi-mini-cap {
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Lesson Mastery Bars */
+    .lesson-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .lesson-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .lesson-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--data-context);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.sage { background: var(--secondary); }
+    .bar-fill.amber { background: var(--warning); }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive SVG Labs */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+    .svg-stage svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .control-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .readout-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Flashcards 3D Flip */
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .fc-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .fc-stage {
+      perspective: 1300px;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 430px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-in-out);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      overflow-y: auto;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      cursor: default;
+    }
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.sage { background: var(--surface-sage); color: var(--secondary); }
+    .badge.amber { background: var(--surface-warm); color: var(--warning-text); border: 1px solid var(--warning-border); }
+    .badge.rose { background: var(--surface-rose); color: var(--error); }
+
+    .fc-question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      text-align: center;
+      margin: 0;
+    }
+    .fc-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 150px;
+    }
+    .fc-diagram svg {
+      max-width: 300px;
+      width: 100%;
+      height: auto;
+    }
+    .fc-answer {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      background: var(--surface-sage);
+      border-right: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .trap-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--warning-border);
+      border-right: 4px solid var(--warning);
+      color: var(--warning-text);
+      padding: 0.75rem var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fc-leitner-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .fc-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      max-width: 760px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .kbd-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.85rem var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-btn.correct {
+      background: var(--surface-sage);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn.wrong {
+      background: var(--surface-rose);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .confidence-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .conf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .conf-btn {
+      min-height: 44px;
+      padding: 0.5rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .conf-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.ok { background: var(--surface-sage); border-color: var(--secondary); }
+    .feedback-box.bad { background: var(--surface-rose); border-color: var(--error); }
+
+    /* 20-Point Exam Simulator */
+    .exam-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .timer-display {
+      font-family: var(--font-mono), var(--font-body);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+    }
+    .score-pill {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--secondary);
+      background: var(--surface-sage);
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+    }
+    .exam-q-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .exam-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.35rem;
+    }
+    .exam-textarea, .text-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--background);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+    .rubric-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rubric-box.open { display: flex; }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.45rem 0.6rem;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      cursor: pointer;
+    }
+    .rubric-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Report & Portfolio */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trap-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.9fr);
+      gap: var(--space-lg);
+    }
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inline-msg {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl);
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .dash-hero-grid, .lab-grid, .quiz-split, .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .panel { padding: var(--space-md); }
+      .tab-btn { font-size: 0.8rem; padding: 0.45rem 0.6rem; }
+      .fc-card { min-height: 460px; }
+      .fc-leitner-row, .conf-grid, .kpi-mini-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean Print Stylesheet */
+    @media print {
+      body { background: var(--print-bg) !important; color: var(--print-fg) !important; }
+      .topbar-actions, .tab-nav, .no-print, #tab-flashcards, #tab-quiz, #tab-exam, #tab-about, #tab-dashboard {
+        display: none !important;
+      }
+      #tab-report { display: flex !important; }
+      .panel { box-shadow: none !important; border: 1px solid var(--print-border) !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="kicker">هندسه (۱) پایه دهم • فصل ۱ (ترسیم و استدلال) و فصل ۲ (تناسب، تالس و تشابه)</span>
+        <h1 class="app-title">استودیوی هوشمند <strong>تسلط هندسه دهم</strong></h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="streak-pill" id="streak-badge" title="روزهای متوالی مطالعه">
+          <span>🔥</span>
+          <span id="streak-text">استریک: ۱ روز</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">تم تاریک</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" aria-label="بخش‌های برنامه">
+      <button type="button" class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">۱. داشبورد و آزمایشگاه</button>
+      <button type="button" class="tab-btn" data-tab="flashcards" onclick="switchTab('flashcards')">۲. فلش‌کارت لایتنر (۲۴)</button>
+      <button type="button" class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">۳. آزمونک و فراشناخت</button>
+      <button type="button" class="tab-btn" data-tab="exam" onclick="switchTab('exam')">۴. شبیه‌ساز ۲۰ نمره‌ای</button>
+      <button type="button" class="tab-btn" data-tab="report" onclick="switchTab('report')">۵. گزارش و صادرات</button>
+      <button type="button" class="tab-btn" data-tab="about" onclick="switchTab('about')">۶. درباره مدرس</button>
+    </nav>
+
+    <!-- TAB 1: DASHBOARD & INTERACTIVE SVG LABS -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="dash-hero-grid">
+        <div class="panel ring-card">
+          <h2 class="panel-title">آمادگی کلی امتحان نوبت اول</h2>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 180 180" width="176" height="176" aria-hidden="true">
+              <circle cx="90" cy="90" r="74" fill="none" stroke="var(--data-context)" stroke-width="14"></circle>
+              <circle id="overall-ring-circle" cx="90" cy="90" r="74" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465" transform="rotate(-90 90 90)"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="overall-pct-text">۰٪</span>
+              <span class="ring-label">شاخص ترکیبی</span>
+            </div>
+          </div>
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini">
+              <div class="kpi-mini-val" id="kpi-fc-val">۰/۲۴</div>
+              <div class="kpi-mini-cap">کارت مسلط</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-val" id="kpi-quiz-val">۰٪</div>
+              <div class="kpi-mini-cap">دقت آزمونک</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="kpi-mini-val" id="kpi-exam-val">۰/۲۰</div>
+              <div class="kpi-mini-cap">نمره شبیه‌ساز</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">میله وضعیت ۶ درس (فصل ۱ و ۲)</h2>
+          <p class="panel-subtitle">ترکیب تسلط فلش‌کارت و دقت پاسخ‌گویی در هر درس به‌صورت زنده به‌روزرسانی می‌شود.</p>
+          <div class="lesson-bars" id="lesson-bars-container"></div>
+          <div class="quick-actions">
+            <button type="button" class="btn btn-primary" onclick="startQuickQuiz('diagnostic')">شروع آزمون تشخیصی ۶ سؤالی</button>
+            <button type="button" class="btn btn-secondary" onclick="openDueFlashcards()">مرور کارت‌های نیازمند مرور</button>
+            <button type="button" class="btn" onclick="switchTab('exam')">ورود به امتحان ۲۰ نمره‌ای</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Geometry Discovery Labs (V1 - V4) -->
+      <div class="panel">
+        <div class="fc-toolbar">
+          <div>
+            <h2 class="panel-title">آزمایشگاه کشف بصری هندسه (آفلاین و تعاملی)</h2>
+            <p class="panel-subtitle">اسلایدرها را حرکت دهید تا قضیه را قبل از حفظ کردن، با چشم کشف کنید.</p>
+          </div>
+          <div class="chip-row" id="lab-selector">
+            <button type="button" class="chip active" data-lab="v1" onclick="selectLab('v1')">۱. نقطه لغزان نیمساز و عمودمنصف</button>
+            <button type="button" class="chip" data-lab="v2" onclick="selectLab('v2')">۲. گام‌های پرگار و شرط شعاع</button>
+            <button type="button" class="chip" data-lab="v3" onclick="selectLab('v3')">۳. آزمایشگاه تغییر تالس</button>
+            <button type="button" class="chip" data-lab="v4" onclick="selectLab('v4')">۴. رشد محیط (k) و مساحت (k²)</button>
+          </div>
+        </div>
+
+        <div class="lab-grid" style="margin-top: var(--space-md);">
+          <div class="svg-stage" id="lab-svg-stage"></div>
+          <div class="lab-controls" id="lab-controls-panel">
+            <div id="lab-ctrl-v1" style="display:flex; flex-direction:column; gap: var(--space-md);">
+              <div class="control-group">
+                <label for="lab-v1-slider" class="control-label">
+                  <span>لغزش نقطه P روی نیمساز زاویه xOy</span>
+                  <span id="lab-v1-pos" dir="ltr" class="math-ltr">t = 0.60</span>
+                </label>
+                <input type="range" id="lab-v1-slider" min="25" max="90" value="60" oninput="updateLabV1(this.value)">
+              </div>
+              <div class="readout-box" id="lab-v1-readout"></div>
+            </div>
+            <div id="lab-ctrl-v2" style="display:none; flex-direction:column; gap: var(--space-md);">
+              <div class="control-group">
+                <label for="lab-v2-slider" class="control-label">
+                  <span>شعاع پرگار برای رسم عمودمنصف (طول AB = ۱۰)</span>
+                  <span id="lab-v2-r" dir="ltr" class="math-ltr">r = 6.5</span>
+                </label>
+                <input type="range" id="lab-v2-slider" min="35" max="90" value="65" oninput="updateLabV2(this.value)">
+              </div>
+              <div class="readout-box" id="lab-v2-readout"></div>
+            </div>
+            <div id="lab-ctrl-v3" style="display:none; flex-direction:column; gap: var(--space-md);">
+              <div class="control-group">
+                <label for="lab-v3-slider" class="control-label">
+                  <span>جابه‌جایی خط موازی DE بین رأس A و ضلع BC</span>
+                  <span id="lab-v3-pos" dir="ltr" class="math-ltr">45%</span>
+                </label>
+                <input type="range" id="lab-v3-slider" min="20" max="85" value="45" oninput="updateLabV3(this.value)">
+              </div>
+              <div class="readout-box" id="lab-v3-readout"></div>
+            </div>
+            <div id="lab-ctrl-v4" style="display:none; flex-direction:column; gap: var(--space-md);">
+              <div class="control-group">
+                <label for="lab-v4-slider" class="control-label">
+                  <span>ضریب تشابه (k)</span>
+                  <span id="lab-v4-k" dir="ltr" class="math-ltr">k = 2.0</span>
+                </label>
+                <input type="range" id="lab-v4-slider" min="10" max="30" value="20" oninput="updateLabV4(this.value)">
+              </div>
+              <div class="readout-box" id="lab-v4-readout"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEITNER FLASHCARDS (24 CARDS) -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="panel">
+        <div class="fc-toolbar">
+          <div class="chip-row">
+            <button type="button" class="chip active" data-fc-filter="all" onclick="setFcFilter('all')">همه کارت‌ها (۲۴)</button>
+            <button type="button" class="chip" data-fc-filter="ch1" onclick="setFcFilter('ch1')">فصل ۱ (۱۲)</button>
+            <button type="button" class="chip" data-fc-filter="ch2" onclick="setFcFilter('ch2')">فصل ۲ (۱۲)</button>
+            <button type="button" class="chip" id="fc-due-toggle" onclick="toggleFcDueOnly()">فقط نیازمند مرور</button>
+          </div>
+          <div class="fc-progress-wrap">
+            <span class="badge" id="fc-counter-badge">کارت ۱ از ۲۴</span>
+            <button type="button" class="btn" onclick="shuffleFlashcards()">🔀 بر زدن کارت‌ها</button>
+          </div>
+        </div>
+        <div class="bar-track" style="margin-top: var(--space-md);">
+          <div class="bar-fill sage" id="fc-progress-bar" style="width: 4%;"></div>
+        </div>
+      </div>
+
+      <div id="fc-stage-container" class="fc-stage"></div>
+
+      <div class="fc-nav-row">
+        <button type="button" class="btn" onclick="prevFlashcard()">→ کارت قبلی</button>
+        <span class="kbd-hint">میان‌برها: <span dir="ltr" class="math-ltr">Space</span> چرخش کارت | <span dir="ltr" class="math-ltr">← / →</span> جابه‌جایی</span>
+        <button type="button" class="btn" onclick="nextFlashcard()">کارت بعدی ←</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERLEAVED QUIZ + METACOGNITION -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="panel">
+        <div class="fc-toolbar">
+          <div>
+            <h2 class="panel-title">آزمونک هوشمند و سنجش فراشناخت</h2>
+            <p class="panel-subtitle">ابتدا گزینه را انتخاب و میزان اطمینان خود را ثبت کنید؛ پاسخ غلط با اطمینان بالا به‌عنوان «🚨 تله ذهنی» ذخیره می‌شود.</p>
+          </div>
+          <span class="badge sage" id="quiz-progress-badge">سؤال ۱ از ۶</span>
+        </div>
+        <div class="chip-row" style="margin-top: var(--space-sm);">
+          <button type="button" class="chip active" data-qmode="diagnostic" onclick="setQuizMode('diagnostic')">تشخیصی (۶ سؤال)</button>
+          <button type="button" class="chip" data-qmode="interleaved" onclick="setQuizMode('interleaved')">تمرین درهم (۲۴ سؤال)</button>
+          <button type="button" class="chip" data-qmode="ch1" onclick="setQuizMode('ch1')">فصل ۱ (ترسیم و استدلال)</button>
+          <button type="button" class="chip" data-qmode="ch2" onclick="setQuizMode('ch2')">فصل ۲ (تناسب، تالس، تشابه)</button>
+          <button type="button" class="chip" data-qmode="errorlab" onclick="setQuizMode('errorlab')">خطایابی (Error Lab)</button>
+        </div>
+      </div>
+
+      <div id="quiz-card-host" class="panel quiz-card"></div>
+    </section>
+
+    <!-- TAB 4: 20-POINT FIRST-TERM EXAM SIMULATOR -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="exam-header-bar">
+        <div>
+          <h2 class="panel-title" style="margin-bottom: 0.2rem;">شبیه‌ساز امتحان تشریحی نوبت اول (۲۰/۰۰ نمره)</h2>
+          <span class="panel-subtitle" style="margin: 0;">۹ نمره فصل اول + ۱۱ نمره فصل دوم • مطابق بارم‌بندی استاندارد</span>
+        </div>
+        <div class="chip-row">
+          <div class="timer-display" id="exam-timer-display">90:00</div>
+          <button type="button" class="btn btn-primary" id="timer-toggle-btn" onclick="toggleExamTimer()">▶ شروع زمان‌سنج</button>
+          <button type="button" class="btn" onclick="resetExamTimer()">↺ ریست زمان</button>
+          <div class="score-pill" id="exam-total-score">نمره خودارزیابی: ۰/۰۰ از ۲۰</div>
+        </div>
+      </div>
+
+      <div id="exam-questions-host" style="display: flex; flex-direction: column; gap: var(--space-md);"></div>
+    </section>
+
+    <!-- TAB 5: PROGRESS REPORT & EXPORT -->
+    <section id="tab-report" class="tab-panel">
+      <div class="panel">
+        <div class="fc-toolbar">
+          <div>
+            <h2 class="panel-title">گزارش جامع پیشرفت و تله‌های ذهنی</h2>
+            <p class="panel-subtitle">آماده چاپ، ذخیره PDF یا ارسال مستقیم به مدرس برای طراحی جلسه بعدی.</p>
+          </div>
+          <div class="chip-row no-print">
+            <button type="button" class="btn btn-primary" onclick="printReport()">🖨️ چاپ / ذخیره PDF</button>
+            <button type="button" class="btn btn-secondary" onclick="copyReportText()">📋 کپی گزارش برای ارسال به مدرس</button>
+            <button type="button" class="btn btn-danger" id="reset-history-btn" onclick="resetAllProgress(this)">🗑️ ریست تاریخچه</button>
+          </div>
+        </div>
+        <div id="report-action-msg" class="inline-msg no-print" style="margin-top: var(--space-sm);"></div>
+      </div>
+
+      <div class="report-grid">
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: var(--subhead-size);">وضعیت ۶ درس و دقت آزمونک</h3>
+          <div id="report-lessons-list" class="lesson-bars"></div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: var(--subhead-size);">خلاصه لایتنر و شبیه‌ساز ۲۰ نمره‌ای</h3>
+          <div id="report-summary-stats" style="display: flex; flex-direction: column; gap: var(--space-sm);"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" style="font-size: var(--subhead-size);">🚨 فهرست تله‌های ذهنی (اطمینان بالا + پاسخ غلط)</h3>
+        <div id="report-traps-list" class="trap-list"></div>
+      </div>
+
+      <div class="panel no-print">
+        <label for="report-export-preview" class="field-label">پیش‌نمایش متن آماده ارسال به مدرس:</label>
+        <textarea id="report-export-preview" class="exam-textarea" rows="7" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 6: ABOUT TEACHER / PORTFOLIO -->
+    <section id="tab-about" class="tab-panel">
+      <div class="profile-grid">
+        <div class="panel">
+          <span class="badge sage">درباره طراح و مدرس</span>
+          <h2 class="panel-title" style="margin-top: var(--space-sm);">محمد مهدی شفیقی</h2>
+          <p style="font-weight: 700; color: var(--primary); margin-top: 0;">مهندس هوش مصنوعی | معمار سیستم‌های یادگیری تعاملی (EdTech Architect) و مدرس هندسه و برنامه‌نویسی</p>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md);">
+            <div class="readout-box">
+              <strong>تحصیلات دانشگاهی:</strong>
+              <p style="margin: 0.25rem 0 0;">دارای مدرک کارشناسی ارشد هوش مصنوعی از دانشگاه شاهد (تهران) و کارشناسی علوم کامپیوتر از دانشگاه گیلان.</p>
+            </div>
+            <div class="readout-box">
+              <strong>سوابق آموزشی و پژوهشی:</strong>
+              <ul style="margin: 0.35rem 0 0; padding-right: 1.2rem;">
+                <li>مدرس کارگاه برنامه‌نویسی پایتون و هوش مصنوعی برای نوجوانان</li>
+                <li>طراح وب‌اپ‌ها و آزمون‌سازهای تعاملی آفلاین فارسی</li>
+                <li>پژوهشگر پروژه‌های هوش مصنوعی و بهینه‌سازی شبکه</li>
+              </ul>
+            </div>
+            <div class="readout-box">
+              <strong>منابع علمی و طراحی آموزشی این وب‌اپ:</strong>
+              <p style="margin: 0.25rem 0 0;">تمامی مفاهیم، تمرین‌ها و ریزبارم‌ها بر اساس کتاب درسی هندسه (۱) پایه دهم، بانک سؤالات استاندارد نوبت اول، نظریه سطوح تفکر هندسی ون هیلی و اصول کاهش بار شناختی با محو تدریجی (Backward Fading) تدوین شده است.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="font-size: var(--subhead-size);">اطلاعات تماس و همکار آموزشی (قابل ویرایش)</h3>
+          <p class="panel-subtitle">این اطلاعات در مرورگر شما ذخیره می‌شود و در انتهای گزارش ارسالی به مدرس نیز درج می‌گردد.</p>
+          <div class="form-grid">
+            <div>
+              <label for="contact-messenger" class="field-label">پیام‌رسان / تلفن:</label>
+              <input type="text" id="contact-messenger" class="text-input" dir="ltr" onchange="saveContactInfo()">
+            </div>
+            <div>
+              <label for="contact-email" class="field-label">ایمیل:</label>
+              <input type="text" id="contact-email" class="text-input" dir="ltr" onchange="saveContactInfo()">
+            </div>
+            <div>
+              <label for="contact-institute" class="field-label">مؤسسه همکار:</label>
+              <input type="text" id="contact-institute" class="text-input" onchange="saveContactInfo()">
+            </div>
+            <div>
+              <label for="contact-portfolio" class="field-label">نمونه‌کارها:</label>
+              <input type="text" id="contact-portfolio" class="text-input" dir="ltr" onchange="saveContactInfo()">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveContactInfo(true)">ذخیره اطلاعات تماس</button>
+            <div id="contact-save-msg" class="inline-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       1. DATA: LESSONS, FLASHCARDS (24), QUIZZES (24), EXAM (11 = 20 pts)
+       ========================================================= */
+    const LESSONS = [
+      { id: 'c1l1', ch: 1, title: `فصل ۱ — درس ۱: ترسیم‌های هندسی` },
+      { id: 'c1l2', ch: 1, title: `فصل ۱ — درس ۲: استدلال و برهان خلف` },
+      { id: 'c2l1', ch: 2, title: `فصل ۲ — درس ۱: نسبت، تناسب و مساحت` },
+      { id: 'c2l2', ch: 2, title: `فصل ۲ — درس ۲: قضیه تالس و عکس آن` },
+      { id: 'c2l3', ch: 2, title: `فصل ۲ — درس ۳: تشابه و قائم‌الزاویه` },
+      { id: 'c2l4', ch: 2, title: `فصل ۲ — درس ۴: کاربردها و نسبت مساحت k²` }
+    ];
+
+    function makeSvg(body, w = 280, h = 150) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="شکل هندسی">${body}</svg>`;
+    }
+
+    const FLASHCARDS = [
+      {
+        id: `fc1`, lesson: `c1l1`, ch: 1, page: `ص ۱۰ و ۱۱`,
+        q: `شرط لازم برای رسم عمودمنصف پاره‌خط <span dir="ltr" class="math-ltr">AB</span> با پرگار چیست و هر نقطه روی آن چه خاصیتی دارد؟`,
+        a: `شعاع پرگار باید اکیداً بزرگ‌تر از نصف طول پاره‌خط باشد (<span dir="ltr" class="math-ltr">r &gt; AB/2</span>) تا دو کمان از <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> یکدیگر را در دو نقطه قطع کنند. هر نقطه روی عمودمنصف، از دو سر پاره‌خط <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> به یک فاصله است (<span dir="ltr" class="math-ltr">PA = PB</span>).`,
+        trap: `اگر <span dir="ltr" class="math-ltr">r = AB/2</span> انتخاب شود، کمان‌ها فقط در وسط پاره‌خط مماس می‌شوند و نقطه‌ای برای رسم خط عمود به‌دست نمی‌آید!`,
+        svg: makeSvg(`
+          <line x1="40" y1="80" x2="240" y2="80" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <line x1="140" y1="15" x2="140" y2="140" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+          <path d="M 110 25 A 95 95 0 0 1 110 135" fill="none" stroke="var(--data-context)" stroke-width="1.5"/>
+          <path d="M 170 25 A 95 95 0 0 0 170 135" fill="none" stroke="var(--data-context)" stroke-width="1.5"/>
+          <line x1="40" y1="80" x2="140" y2="30" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="240" y1="80" x2="140" y2="30" stroke="var(--secondary)" stroke-width="1.8"/>
+          <circle cx="40" cy="80" r="3.5" fill="var(--on-surface)"/>
+          <circle cx="240" cy="80" r="3.5" fill="var(--on-surface)"/>
+          <circle cx="140" cy="30" r="4" fill="var(--primary)"/>
+          <text x="32" y="98" fill="var(--on-surface)" font-size="12">A</text>
+          <text x="236" y="98" fill="var(--on-surface)" font-size="12">B</text>
+          <text x="147" y="33" fill="var(--primary)" font-size="12">P</text>
+        `)
+      },
+      {
+        id: `fc2`, lesson: `c1l1`, ch: 1, page: `ص ۱۲`,
+        q: `چگونه از یک نقطه <span dir="ltr" class="math-ltr">M</span> خارج از خط <span dir="ltr" class="math-ltr">d</span>، خطی بر <span dir="ltr" class="math-ltr">d</span> عمود رسم می‌کنیم؟`,
+        a: `۱) به مرکز <span dir="ltr" class="math-ltr">M</span> و شعاع دلخواه (بزرگ‌تر از فاصله <span dir="ltr" class="math-ltr">M</span> تا خط) کمانی می‌زنیم تا خط <span dir="ltr" class="math-ltr">d</span> را در <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> قطع کند. ۲) عمودمنصف <span dir="ltr" class="math-ltr">AB</span> را رسم می‌کنیم؛ چون <span dir="ltr" class="math-ltr">MA = MB</span> است، این خط از <span dir="ltr" class="math-ltr">M</span> می‌گذرد و بر <span dir="ltr" class="math-ltr">d</span> عمود است.`,
+        trap: `نوشتن «از نقطه M خط عمود می‌کشیم» بدون بیان کمان اول (یافتن A و B) در امتحان تشریحی نمره کامل نمی‌گیرد!`,
+        svg: makeSvg(`
+          <line x1="25" y1="105" x2="255" y2="105" stroke="var(--on-surface)" stroke-width="2.2"/>
+          <path d="M 65 105 A 78 78 0 0 0 215 105" fill="none" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="140" y1="18" x2="140" y2="138" stroke="var(--primary)" stroke-width="2.2"/>
+          <rect x="140" y="95" width="10" height="10" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="140" cy="34" r="4" fill="var(--tertiary)"/>
+          <circle cx="72" cy="105" r="3.5" fill="var(--secondary)"/>
+          <circle cx="208" cy="105" r="3.5" fill="var(--secondary)"/>
+          <text x="147" y="34" fill="var(--tertiary)" font-size="12">M</text>
+          <text x="68" y="122" fill="var(--on-surface)" font-size="12">A</text>
+          <text x="204" y="122" fill="var(--on-surface)" font-size="12">B</text>
+          <text x="242" y="98" fill="var(--on-surface-variant)" font-size="12">d</text>
+        `)
+      },
+      {
+        id: `fc3`, lesson: `c1l1`, ch: 1, page: `ص ۱۳`,
+        q: `رسم مثلثی به اضلاع <span dir="ltr" class="math-ltr">۴، ۵، ۶</span> واحد چگونه انجام می‌شود و چه شرطی باید برقرار باشد؟`,
+        a: `ابتدا پاره‌خطی به طول <span dir="ltr" class="math-ltr">AB = 6</span> رسم می‌کنیم. سپس به مرکز <span dir="ltr" class="math-ltr">A</span> به شعاع <span dir="ltr" class="math-ltr">4</span> و به مرکز <span dir="ltr" class="math-ltr">B</span> به شعاع <span dir="ltr" class="math-ltr">5</span> دو کمان می‌زنیم؛ محل تقاطع آن‌ها رأس <span dir="ltr" class="math-ltr">C</span> است. شرط تشکیل مثلث: مجموع هر دو ضلع از ضلع سوم بزرگ‌تر باشد (<span dir="ltr" class="math-ltr">4 + 5 &gt; 6</span>).`,
+        trap: `مسئله دو نقطه‌ای ص ۱۵ (فاصله از A برابر x و از B برابر y روی خط ۷ سانتی): اگر <span dir="ltr" class="math-ltr">x + y &gt; 7</span> دو جواب، اگر <span dir="ltr" class="math-ltr">x + y = 7</span> یک جواب، و اگر <span dir="ltr" class="math-ltr">x + y &lt; 7</span> (یا <span dir="ltr" class="math-ltr">|x-y| &gt; 7</span>) هیچ جوابی ندارد.`,
+        svg: makeSvg(`
+          <line x1="60" y1="115" x2="220" y2="115" stroke="var(--on-surface)" stroke-width="2.4"/>
+          <line x1="60" y1="115" x2="128" y2="35" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="220" y1="115" x2="128" y2="35" stroke="var(--secondary)" stroke-width="2"/>
+          <circle cx="128" cy="35" r="4" fill="var(--tertiary)"/>
+          <text x="50" y="128" fill="var(--on-surface)" font-size="12">A</text>
+          <text x="220" y="128" fill="var(--on-surface)" font-size="12">B</text>
+          <text x="125" y="25" fill="var(--tertiary)" font-size="12">C</text>
+          <text x="135" y="132" fill="var(--on-surface-variant)" font-size="11">6</text>
+          <text x="80" y="70" fill="var(--primary)" font-size="11">4</text>
+          <text x="180" y="70" fill="var(--secondary)" font-size="11">5</text>
+        `)
+      },
+      {
+        id: `fc4`, lesson: `c1l1`, ch: 1, page: `ص ۱۴ و ۱۵`,
+        q: `خواص نقاط روی نیمساز زاویه <span dir="ltr" class="math-ltr">xOy</span> چیست و مرکز دایره محیط بر وتر از کجا می‌گذرد؟`,
+        a: `۱) هر نقطه روی نیمساز یک زاویه، از دو ضلع آن زاویه فاصله مساوی دارد (طول دو عمود رسم‌شده برابر است). ۲) عمودمنصف هر وتر از یک دایره، از <strong>مرکز دایره</strong> می‌گذرد (کاربرد: یافتن مرکز قوس محوطه هجده قدم با تقاطع عمودمنصف دو وتر).`,
+        trap: `بسیاری عمودمنصف (فاصله برابر از دو نقطه) را با نیمساز (فاصله برابر از دو ضلع زاویه) اشتباه می‌گیرند!`,
+        svg: makeSvg(`
+          <line x1="40" y1="115" x2="240" y2="115" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="40" y1="115" x2="210" y2="25" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="40" y1="115" x2="230" y2="62" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+          <line x1="168" y1="79" x2="168" y2="115" stroke="var(--secondary)" stroke-width="1.8"/>
+          <line x1="168" y1="79" x2="152" y2="55" stroke="var(--secondary)" stroke-width="1.8"/>
+          <circle cx="168" cy="79" r="3.8" fill="var(--primary)"/>
+          <text x="28" y="122" fill="var(--on-surface)" font-size="12">O</text>
+          <text x="174" y="77" fill="var(--primary)" font-size="12">P</text>
+          <text x="164" y="130" fill="var(--secondary)" font-size="11">H</text>
+          <text x="142" y="50" fill="var(--secondary)" font-size="11">K</text>
+        `)
+      },
+      {
+        id: `fc5`, lesson: `c1l2`, ch: 1, page: `ص ۱۸ و ۱۹`,
+        q: `تفاوت استدلال استقرایی و استدلال استنتاجی چیست و مثال نقض چه نقشی دارد؟`,
+        a: `استقرا با بررسی چند نمونه جزئی به یک حدس کلی می‌رسد (ممکن است غلط باشد؛ مثل هفت‌ضلعی منتظم که هر سه رأس آن الزاماً متساوی‌الساقین نمی‌سازد). استنتاج با قواعد منطقی و قضایا حکم را قطعی ثابت می‌کند. برای رد یک حکم کلی، آوردن تنها <strong>یک مثال نقض</strong> کافی است.`,
+        trap: `برای اثبات یک گزاره کلی، مثال زدن کافی نیست؛ اما برای رد کردن یک گزاره کلی، یک مثال نقض کاملاً کافی است!`,
+        svg: makeSvg(`
+          <polygon points="140,18 188,38 205,86 172,126 108,126 75,86 92,38" fill="none" stroke="var(--data-context)" stroke-width="1.6"/>
+          <polygon points="140,18 205,86 108,126" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="140" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">مثال نقض: مثلث با اضلاع نابرابر a, b, c در هفت‌ضلعی</text>
+        `)
+      },
+      {
+        id: `fc6`, lesson: `c1l2`, ch: 1, page: `ص ۲۱ و ۲۲`,
+        q: `نقیض گزاره‌های نامساوی (مثل <span dir="ltr" class="math-ltr">a &gt; b</span>) و نقیض سورهای «همه» و «بعضی» چیست؟`,
+        a: `نقیض <span dir="ltr" class="math-ltr">a &gt; b</span> می‌شود <span dir="ltr" class="math-ltr">a ≤ b</span> (یعنی کوچک‌تر یا مساوی). نقیض «هر / همه» می‌شود «حداقل یک مورد وجود دارد که ... نیست» و نقیض «بعضی / وجود دارد» می‌شود «هیچ ... نیست».`,
+        trap: `خطای بسیار رایج: دانش‌آموزان نقیض <span dir="ltr" class="math-ltr">a &gt; b</span> را <span dir="ltr" class="math-ltr">a &lt; b</span> می‌گیرند و حالت تساوی (<span dir="ltr" class="math-ltr">a = b</span>) را جا می‌اندازند!`,
+        svg: makeSvg(`
+          <rect x="20" y="25" width="240" height="100" rx="10" fill="var(--surface-container)" stroke="var(--outline)"/>
+          <text x="140" y="65" text-anchor="middle" fill="var(--primary)" font-size="15" font-weight="700">نقیض (a &gt; b)  ⇔  (a ≤ b)</text>
+          <text x="140" y="98" text-anchor="middle" fill="var(--secondary)" font-size="12">نقیض «همه» = «حداقل یکی نه»</text>
+        `)
+      },
+      {
+        id: `fc7`, lesson: `c1l2`, ch: 1, page: `ص ۲۳ و ۲۴`,
+        q: `در برهان خلف برای اثبات <span dir="ltr" class="math-ltr">p ⇒ q</span> چه فرضی می‌کنیم و برای عکس قضیه ۱ (خط متقاطع با یکی از دو خط موازی) به چه تناقضی می‌رسیم؟`,
+        a: `فرض می‌کنیم حکم نادرست باشد (<span dir="ltr" class="math-ltr">~q</span>). در عکس قضیه ۱: خط <span dir="ltr" class="math-ltr">l</span> خط <span dir="ltr" class="math-ltr">d₁</span> را در <span dir="ltr" class="math-ltr">A</span> قطع کرده (<span dir="ltr" class="math-ltr">d₁ || d₂</span>). فرض خلف: <span dir="ltr" class="math-ltr">l</span> خط <span dir="ltr" class="math-ltr">d₂</span> را قطع نکند؛ پس <span dir="ltr" class="math-ltr">l || d₂</span>. در این صورت از نقطه <span dir="ltr" class="math-ltr">A</span> دو خط متمایز (<span dir="ltr" class="math-ltr">l</span> و <span dir="ltr" class="math-ltr">d₁</span>) به موازات <span dir="ltr" class="math-ltr">d₂</span> گذشته‌اند که با اصل اقلیدس در تناقض است.`,
+        trap: `شروع برهان خلف با فرض غلط بودن «فرض» به جای «حکم»! همیشه فقط نقیضِ حکم را فرض کنید.`,
+        svg: makeSvg(`
+          <line x1="30" y1="45" x2="250" y2="45" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="30" y1="115" x2="250" y2="115" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="70" y1="15" x2="200" y2="135" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="103" cy="45" r="4" fill="var(--primary)"/>
+          <circle cx="178" cy="115" r="4" fill="var(--primary)"/>
+          <text x="235" y="38" fill="var(--on-surface)" font-size="11">d₁</text>
+          <text x="235" y="108" fill="var(--on-surface)" font-size="11">d₂</text>
+          <text x="95" y="62" fill="var(--primary)" font-size="11">A</text>
+          <text x="198" y="132" fill="var(--tertiary)" font-size="11">l</text>
+        `)
+      },
+      {
+        id: `fc8`, lesson: `c1l2`, ch: 1, page: `ص ۲۴ و ۲۵`,
+        q: `مراکز همرسی عمودمنصف‌ها و نیمسازهای مثلث کجا قرار دارند و چه دایره‌ای می‌سازند؟`,
+        a: `۱) سه عمودمنصف اضلاع هر مثلث در یک نقطه همرس‌اند که فاصله آن از سه رأس برابر است (مرکز دایره محیطی). ۲) سه نیمساز داخلی مثلث در نقطه <span dir="ltr" class="math-ltr">P</span> همرس‌اند که فاصله آن از سه ضلع برابر است (مرکز دایره محاطی).`,
+        trap: `همرسی نیمسازها همیشه درون مثلث است، ولی همرسی عمودمنصف‌ها در مثلث منفرجه‌الزاویه بیرون مثلث و در قائم‌الزاویه روی وسط وتر می‌افتد!`,
+        svg: makeSvg(`
+          <polygon points="140,20 55,125 225,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="140" cy="87" r="38" fill="none" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="140" y1="20" x2="140" y2="87" stroke="var(--primary)" stroke-width="1.4"/>
+          <line x1="55" y1="125" x2="140" y2="87" stroke="var(--primary)" stroke-width="1.4"/>
+          <line x1="225" y1="125" x2="140" y2="87" stroke="var(--primary)" stroke-width="1.4"/>
+          <circle cx="140" cy="87" r="3.8" fill="var(--primary)"/>
+          <text x="147" y="85" fill="var(--primary)" font-size="12">P</text>
+        `)
+      },
+      {
+        id: `fc9`, lesson: `c1l2`, ch: 1, page: `ص ۲۶ (سؤال ۶)`,
+        q: `در اثبات نامساوی مثلث با رسم نیمساز <span dir="ltr" class="math-ltr">AD</span>، چرا <span dir="ltr" class="math-ltr">AC &gt; DC</span> و <span dir="ltr" class="math-ltr">AB &gt; BD</span> نتیجه می‌شود؟`,
+        a: `زاویه خارجی <span dir="ltr" class="math-ltr">D₂</span> در مثلث <span dir="ltr" class="math-ltr">ABD</span> از زاویه غیرمجاور <span dir="ltr" class="math-ltr">A₁</span> بزرگ‌تر است؛ چون <span dir="ltr" class="math-ltr">A₁ = A₂</span>، پس <span dir="ltr" class="math-ltr">D₂ &gt; A₂</span>. در مثلث <span dir="ltr" class="math-ltr">ADC</span> ضلع روبه‌رو به زاویه بزرگ‌تر (<span dir="ltr" class="math-ltr">AC</span>) بزرگ‌تر از <span dir="ltr" class="math-ltr">DC</span> است. به‌طور مشابه <span dir="ltr" class="math-ltr">AB &gt; BD</span> و با جمع دو نامساوی: <span dir="ltr" class="math-ltr">AB + AC &gt; BC</span>.`,
+        trap: `نام بردن از «زاویه خارجی» فراموش نشود: دلیل <span dir="ltr" class="math-ltr">D₂ &gt; A₁</span>، قضیه زاویه خارجی مثلث است.`,
+        svg: makeSvg(`
+          <polygon points="145,20 45,125 235,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="145" y1="20" x2="128" y2="125" stroke="var(--primary)" stroke-width="2"/>
+          <text x="145" y="14" fill="var(--on-surface)" font-size="12">A</text>
+          <text x="34" y="128" fill="var(--on-surface)" font-size="12">B</text>
+          <text x="240" y="128" fill="var(--on-surface)" font-size="12">C</text>
+          <text x="124" y="140" fill="var(--primary)" font-size="12">D</text>
+          <text x="130" y="55" fill="var(--secondary)" font-size="10">1</text>
+          <text x="150" y="55" fill="var(--secondary)" font-size="10">2</text>
+          <text x="142" y="116" fill="var(--tertiary)" font-size="10">D₂</text>
+        `)
+      },
+      {
+        id: `fc10`, lesson: `c1l2`, ch: 1, page: `ص ۲۸`,
+        q: `مهم‌ترین ویژگی‌های میانه مثلث (محل همرسی و مساحت) کدام‌اند؟`,
+        a: `۱) سه میانه در نقطه‌ای درون مثلث همرس‌اند (مرکز ثقل <span dir="ltr" class="math-ltr">G</span>) که فاصله‌اش تا رأس <span dir="ltr" class="math-ltr">2/3</span> و تا وسط ضلع <span dir="ltr" class="math-ltr">1/3</span> میانه است. ۲) سه میانه، مثلث را به <strong>۶ مثلث هم‌مساحت</strong> تقسیم می‌کنند. ۳) میانه وارد بر وتر در مثلث قائم‌الزاویه نصف وتر است.`,
+        trap: `نسبت <span dir="ltr" class="math-ltr">AG / GM = 2</span> است نه <span dir="ltr" class="math-ltr">AG / AM = 2/3</span>؛ جای رأس و وسط ضلع را برعکس ننویسید!`,
+        svg: makeSvg(`
+          <polygon points="140,18 50,125 230,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="140" y1="18" x2="140" y2="125" stroke="var(--primary)" stroke-width="1.6"/>
+          <line x1="50" y1="125" x2="185" y2="71.5" stroke="var(--secondary)" stroke-width="1.6"/>
+          <line x1="230" y1="125" x2="95" y2="71.5" stroke="var(--tertiary)" stroke-width="1.6"/>
+          <circle cx="140" cy="89" r="4" fill="var(--primary)"/>
+          <text x="147" y="88" fill="var(--primary)" font-size="12">G</text>
+          <text x="122" y="65" fill="var(--on-surface-variant)" font-size="10">2x</text>
+          <text x="143" y="112" fill="var(--on-surface-variant)" font-size="10">x</text>
+        `)
+      },
+      {
+        id: `fc11`, lesson: `c1l2`, ch: 1, page: `ص ۲۷ (تمرین ۵)`,
+        q: `در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">ABC</span> اگر زاویه <span dir="ltr" class="math-ltr">B = 15°</span> باشد، نسبت ارتفاع وارد بر وتر (<span dir="ltr" class="math-ltr">AH</span>) به وتر (<span dir="ltr" class="math-ltr">BC</span>) چقدر است؟`,
+        a: `میانه <span dir="ltr" class="math-ltr">AM</span> وارد بر وتر را رسم می‌کنیم: <span dir="ltr" class="math-ltr">AM = BM = BC/2</span>. در مثلث متساوی‌الساقین <span dir="ltr" class="math-ltr">ABM</span> زاویه خارجی <span dir="ltr" class="math-ltr">AMC = 15° + 15° = 30°</span> است. در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">AHM</span> ضلع روبه‌رو به <span dir="ltr" class="math-ltr">30°</span> نصف وتر است، پس <span dir="ltr" class="math-ltr">AH = AM/2 = BC/4</span>.`,
+        trap: `بدون رسم میانه <span dir="ltr" class="math-ltr">AM</span>، زاویه <span dir="ltr" class="math-ltr">30°</span> ساخته نمی‌شود! حتماً در امتحان ابتدا میانه را رسم کنید.`,
+        svg: makeSvg(`
+          <polygon points="40,120 240,120 85,55" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="85" y1="55" x2="140" y2="120" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="85" y1="55" x2="85" y2="120" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="80" y="47" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="235" y="135" fill="var(--on-surface)" font-size="11">B (15°)</text>
+          <text x="32" y="135" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="80" y="135" fill="var(--secondary)" font-size="11">H</text>
+          <text x="136" y="135" fill="var(--primary)" font-size="11">M</text>
+        `)
+      },
+      {
+        id: `fc12`, lesson: `c1l2`, ch: 1, page: `ص ۲۷ (تمرین ۷)`,
+        q: `از وصل کردن وسط‌های اضلاع هر چهارضلعی چه شکلی پدید می‌آید و چه زمانی مستطیل یا لوزی می‌شود؟`,
+        a: `همیشه یک <strong>متوازی‌الاضلاع</strong> پدید می‌آید (زیرا هر ضلع آن موازی و نصف یکی از قطرهاست). اگر قطرهای چهارضلعی اولیه <strong>بر هم عمود</strong> باشند ← مستطیل می‌شود؛ اگر قطرهای چهارضلعی اولیه <strong>با هم برابر</strong> باشند ← لوزی می‌شود.`,
+        trap: `شروط را برعکس نگویید! عمود بودن قطرها ← زاویه ۹۰ درجه (مستطیل)؛ برابر بودن قطرها ← برابری اضلاع (لوزی).`,
+        svg: makeSvg(`
+          <polygon points="140,16 235,68 185,134 55,105" fill="none" stroke="var(--data-context)" stroke-width="1.8"/>
+          <polygon points="187.5,42 210,101 120,119.5 97.5,60.5" fill="none" stroke="var(--primary)" stroke-width="2.2"/>
+          <line x1="140" y1="16" x2="185" y2="134" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="235" y1="68" x2="55" y2="105" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        `)
+      },
+      {
+        id: `fc13`, lesson: `c2l1`, ch: 2, page: `ص ۳۱`,
+        q: `واسطه هندسی مثبت بین دو عدد <span dir="ltr" class="math-ltr">a</span> و <span dir="ltr" class="math-ltr">b</span> چگونه تعریف می‌شود؟ (مثال <span dir="ltr" class="math-ltr">3</span> و <span dir="ltr" class="math-ltr">12</span> و <span dir="ltr" class="math-ltr">8</span> و <span dir="ltr" class="math-ltr">10</span>)`,
+        a: `اگر <span dir="ltr" class="math-ltr">a/x = x/b</span> باشد، آنگاه <span dir="ltr" class="math-ltr">x² = a·b</span> و <span dir="ltr" class="math-ltr">x = √(a·b)</span>. بنابراین واسطه هندسی مثبت بین <span dir="ltr" class="math-ltr">3</span> و <span dir="ltr" class="math-ltr">12</span> برابر <span dir="ltr" class="math-ltr">√36 = 6</span> و بین <span dir="ltr" class="math-ltr">8</span> و <span dir="ltr" class="math-ltr">10</span> برابر <span dir="ltr" class="math-ltr">√80 = 4√5</span> است.`,
+        trap: `میانگین حسابی <span dir="ltr" class="math-ltr">(a+b)/2</span> را با واسطه هندسی <span dir="ltr" class="math-ltr">√(a·b)</span> اشتباه نگیرید!`,
+        svg: makeSvg(`
+          <rect x="20" y="25" width="240" height="100" rx="10" fill="var(--surface-container)" stroke="var(--outline)"/>
+          <text x="140" y="65" text-anchor="middle" fill="var(--primary)" font-size="16" font-weight="700">a / x = x / b  ⇒  x = √(a · b)</text>
+          <text x="140" y="98" text-anchor="middle" fill="var(--secondary)" font-size="13">a=3, b=12 ⇒ x = 6</text>
+        `)
+      },
+      {
+        id: `fc14`, lesson: `c2l1`, ch: 2, page: `ص ۳۱ و ۳۲`,
+        q: `رابطه نسبت اضلاع یک مثلث با نسبت ارتفاع‌های وارد بر آن‌ها چیست؟`,
+        a: `از فرمول مساحت (<span dir="ltr" class="math-ltr">S = ½ a·hₐ = ½ b·h_b</span>) داریم: <span dir="ltr" class="math-ltr">a / b = h_b / hₐ</span>. یعنی در هر مثلث، نسبت اندازه دو ضلع با <strong>عکس نسبت ارتفاع‌های</strong> وارد بر آن‌ها برابر است.`,
+        trap: `در سؤالات درست/نادرست امتحان، اغلب می‌نویسند «با نسبت ارتفاع‌ها برابر است» که نادرست است — حتماً واژه «عکس» را بررسی کنید.`,
+        svg: makeSvg(`
+          <polygon points="150,20 45,125 235,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="150" y1="20" x2="150" y2="125" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="45" y1="125" x2="184" y2="62" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="155" y="85" fill="var(--primary)" font-size="11">hₐ</text>
+          <text x="115" y="92" fill="var(--secondary)" font-size="11">h_b</text>
+          <text x="140" y="140" fill="var(--on-surface)" font-size="11">a</text>
+          <text x="200" y="75" fill="var(--on-surface)" font-size="11">b</text>
+        `)
+      },
+      {
+        id: `fc15`, lesson: `c2l1`, ch: 2, page: `ص ۳۳ (تمرین ۴)`,
+        q: `اگر دو خط <span dir="ltr" class="math-ltr">d || d'</span> باشند و <span dir="ltr" class="math-ltr">S_ABC = 8 cm²</span> و <span dir="ltr" class="math-ltr">BD = 6 cm</span> (نقاط <span dir="ltr" class="math-ltr">A, D</span> روی <span dir="ltr" class="math-ltr">d</span> و <span dir="ltr" class="math-ltr">B, C</span> روی <span dir="ltr" class="math-ltr">d'</span>)، فاصله <span dir="ltr" class="math-ltr">C</span> از <span dir="ltr" class="math-ltr">BD</span> چگونه پیدا می‌شود؟`,
+        a: `چون <span dir="ltr" class="math-ltr">d || d'</span> است، مساحت مثلث‌های <span dir="ltr" class="math-ltr">ABC</span> و <span dir="ltr" class="math-ltr">DBC</span> با قاعده مشترک <span dir="ltr" class="math-ltr">BC</span> و ارتفاع برابر، مساوی‌اند (<span dir="ltr" class="math-ltr">S_DBC = 8</span>). از طرفی <span dir="ltr" class="math-ltr">S_DBC = ½ × BD × h = ½ × 6 × h = 8 ⇒ h = 8/3 cm</span>.`,
+        trap: `نقطه C را روی خط موازی جابه‌جا نکنید بدون این‌که مثلث هم‌مساحت <span dir="ltr" class="math-ltr">DBC</span> را بسازید!`,
+        svg: makeSvg(`
+          <line x1="25" y1="35" x2="255" y2="35" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="25" y1="120" x2="255" y2="120" stroke="var(--primary)" stroke-width="1.8"/>
+          <polygon points="75,35 90,120 205,120" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <polygon points="165,35 90,120 205,120" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="72" y="27" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="163" y="27" fill="var(--secondary)" font-size="11">D</text>
+          <text x="86" y="135" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="202" y="135" fill="var(--on-surface)" font-size="11">C</text>
+        `)
+      },
+      {
+        id: `fc16`, lesson: `c2l1`, ch: 2, page: `ص ۳۴ (ویژگی ۳)`,
+        q: `در ذوزنقه <span dir="ltr" class="math-ltr">ABCD</span> (<span dir="ltr" class="math-ltr">AB || CD</span>) که قطرها در <span dir="ltr" class="math-ltr">O</span> متقاطع‌اند، کدام دو مثلث مساحت برابر دارند؟`,
+        a: `چون قاعده <span dir="ltr" class="math-ltr">DC</span> مشترک و <span dir="ltr" class="math-ltr">AB || DC</span> است، <span dir="ltr" class="math-ltr">S_ADC = S_BDC</span>. با کم کردن مساحت مشترک <span dir="ltr" class="math-ltr">S_ODC</span> از دو طرف نتیجه می‌شود: <span dir="ltr" class="math-ltr">S_OAD = S_OBC</span> (بال‌های جانبی هم‌مساحت‌اند).`,
+        trap: `مثلث‌های بالا و پایین (<span dir="ltr" class="math-ltr">OAB</span> و <span dir="ltr" class="math-ltr">ODC</span>) متشابه هستند ولی هم‌مساحت نیستند؛ مثلث‌های چپ و راست (<span dir="ltr" class="math-ltr">OAD</span> و <span dir="ltr" class="math-ltr">OBC</span>) هم‌مساحت‌اند!`,
+        svg: makeSvg(`
+          <polygon points="75,30 195,30 235,120 45,120" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="75" y1="30" x2="235" y2="120" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="195" y1="30" x2="45" y2="120" stroke="var(--primary)" stroke-width="1.8"/>
+          <circle cx="137" cy="67" r="3.5" fill="var(--tertiary)"/>
+          <text x="144" y="69" fill="var(--tertiary)" font-size="11">O</text>
+          <text x="85" y="82" fill="var(--secondary)" font-size="11">S₁</text>
+          <text x="180" y="82" fill="var(--secondary)" font-size="11">S₁</text>
+        `)
+      },
+      {
+        id: `fc17`, lesson: `c2l2`, ch: 2, page: `ص ۳۶ و ۳۷`,
+        q: `قضیه تالس و تعمیم آن چه نسبتی می‌دهند و کدام نسبت <strong>غلط</strong> است؟`,
+        a: `اگر <span dir="ltr" class="math-ltr">MN || BC</span> باشد: ۱) تالس جزء‌به‌جزء: <span dir="ltr" class="math-ltr">AM / MB = AN / NC</span>. ۲) تعمیم تالس (جزء به کل): <span dir="ltr" class="math-ltr">AM / AB = AN / AC = MN / BC</span>. نسبت <span dir="ltr" class="math-ltr">MN / BC</span> فقط با جزء-به-کل برابر است.`,
+        trap: `معروف‌ترین تله فصل ۲: نوشتن <span dir="ltr" class="math-ltr">AM / MB = MN / BC</span> کاملاً غلط است! خط موازی <span dir="ltr" class="math-ltr">MN/BC</span> فقط برابر با <span dir="ltr" class="math-ltr">AM/AB</span> است.`,
+        svg: makeSvg(`
+          <polygon points="140,18 50,130 230,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="95" y1="74" x2="185" y2="74" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="137" y="13" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="80" y="75" fill="var(--primary)" font-size="11">M</text>
+          <text x="190" y="75" fill="var(--primary)" font-size="11">N</text>
+          <text x="40" y="135" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="234" y="135" fill="var(--on-surface)" font-size="11">C</text>
+        `)
+      },
+      {
+        id: `fc18`, lesson: `c2l2`, ch: 2, page: `ص ۳۸`,
+        q: `عکس قضیه تالس چه می‌گوید و چگونه از آن برای اثبات موازی بودن استفاده می‌کنیم؟`,
+        a: `اگر خطی دو ضلع (یا امتداد دو ضلع) یک مثلث را به یک نسبت قطع کند (<span dir="ltr" class="math-ltr">AM / MB = AN / NC</span>)، آنگاه آن خط با ضلع سوم موازی است (<span dir="ltr" class="math-ltr">MN || BC</span>). برای استفاده از عکس تالس حتماً باید تناسب اضلاع را قبل از نتیجه موازی بودن بنویسید.`,
+        trap: `برای برقراری عکس تالس، شرط موازی بودن ضلع میانی با ضلع سوم از مقایسه طول <span dir="ltr" class="math-ltr">MN/BC</span> به تنهایی کافی نیست؛ باید نسبت روی دو ساق مساوی باشد!`,
+        svg: makeSvg(`
+          <polygon points="140,18 50,130 230,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="104" y1="63" x2="176" y2="63" stroke="var(--secondary)" stroke-width="2.2"/>
+          <text x="98" y="45" fill="var(--secondary)" font-size="11">4</text>
+          <text x="72" y="102" fill="var(--secondary)" font-size="11">4</text>
+          <text x="165" y="45" fill="var(--secondary)" font-size="11">5</text>
+          <text x="195" y="102" fill="var(--secondary)" font-size="11">5</text>
+        `)
+      },
+      {
+        id: `fc19`, lesson: `c2l2`, ch: 2, page: `ص ۳۹ (مثال تالس متوالی)`,
+        q: `در مثلث <span dir="ltr" class="math-ltr">ABC</span>، نقطه <span dir="ltr" class="math-ltr">D</span> روی <span dir="ltr" class="math-ltr">AB</span> و نقاط <span dir="ltr" class="math-ltr">F, E</span> روی <span dir="ltr" class="math-ltr">AC</span> قرار دارند، به‌طوری که <span dir="ltr" class="math-ltr">DF || BE</span> و <span dir="ltr" class="math-ltr">DE || BC</span> است. چگونه <span dir="ltr" class="math-ltr">AE² = AC · AF</span> ثابت می‌شود؟`,
+        a: `۱) از <span dir="ltr" class="math-ltr">DF || BE</span> در <span dir="ltr" class="math-ltr">△ABE</span> طبق تالس داریم: <span dir="ltr" class="math-ltr">AF / AE = AD / AB</span>.<br>۲) از <span dir="ltr" class="math-ltr">DE || BC</span> در <span dir="ltr" class="math-ltr">△ABC</span> طبق تالس داریم: <span dir="ltr" class="math-ltr">AE / AC = AD / AB</span>.<br>با برابر قرار دادن دو نسبت: <span dir="ltr" class="math-ltr">AF / AE = AE / AC ⇒ AE² = AC · AF</span>.`,
+        trap: `نسبتِ واسطه روی ضلع مشترک (<span dir="ltr" class="math-ltr">AD / AB</span>) کلید اتصال دو تالس است؛ حواستان باشد در هر دو مرحله از نسبت جزء‌به‌کل روی ضلع <span dir="ltr" class="math-ltr">AB</span> استفاده کنید.`,
+        svg: makeSvg(`
+          <polygon points="40,120 240,120 185,20" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="185" y1="20" x2="140" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="112.5" y1="70" x2="140" y2="120" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="112.5" y1="70" x2="90" y2="120" stroke="var(--primary)" stroke-width="2"/>
+          <text x="32" y="128" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="184" y="14" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="242" y="128" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="100" y="66" fill="var(--primary)" font-size="11">D</text>
+          <text x="86" y="135" fill="var(--primary)" font-size="11">F</text>
+          <text x="137" y="135" fill="var(--secondary)" font-size="11">E</text>
+        `)
+      },
+      {
+        id: `fc20`, lesson: `c2l3`, ch: 2, page: `ص ۴۱ تا ۴۴`,
+        q: `سه حالت تشابه مثلث‌ها کدام‌اند و چرا ترتیب نوشتن رأس‌ها (<span dir="ltr" class="math-ltr">△ABC ~ △DEF</span>) حیاتی است؟`,
+        a: `۱) <strong>AA</strong>: برابری دو زاویه. ۲) <strong>SAS</strong>: برابری یک زاویه و تناسب دو ضلع مجاور آن. ۳) <strong>SSS</strong>: تناسب هر سه ضلع. ترتیب رأس‌ها مشخص می‌کند کدام ضلع نظیر کدام ضلع است (<span dir="ltr" class="math-ltr">AB/DE = BC/EF = AC/DF</span>).`,
+        trap: `در حالت SAS حتماً زاویه برابر باید <strong>بین</strong> دو ضلع متناسب باشد؛ اگر زاویه روبه‌رو باشد تشابه نتیجه نمی‌شود!`,
+        svg: makeSvg(`
+          <polygon points="30,120 115,120 65,45" fill="none" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="145,120 255,120 190,22" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="60" y="38" fill="var(--primary)" font-size="11">A</text>
+          <text x="24" y="134" fill="var(--primary)" font-size="11">B</text>
+          <text x="115" y="134" fill="var(--primary)" font-size="11">C</text>
+          <text x="186" y="16" fill="var(--secondary)" font-size="11">D</text>
+          <text x="139" y="134" fill="var(--secondary)" font-size="11">E</text>
+          <text x="254" y="134" fill="var(--secondary)" font-size="11">F</text>
+        `)
+      },
+      {
+        id: `fc21`, lesson: `c2l3`, ch: 2, page: `ص ۴۴ و ۴۵`,
+        q: `۵ رابطه طولی در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">ABC</span> (<span dir="ltr" class="math-ltr">Â = 90°</span>) با ارتفاع وارد بر وتر (<span dir="ltr" class="math-ltr">AH</span>) کدام‌اند؟`,
+        a: `۱) <span dir="ltr" class="math-ltr">AH² = BH · CH</span>  ۲) <span dir="ltr" class="math-ltr">AB² = BH · BC</span>  ۳) <span dir="ltr" class="math-ltr">AC² = CH · BC</span>  ۴) <span dir="ltr" class="math-ltr">AB · AC = BC · AH</span>  ۵) فیثاغورس: <span dir="ltr" class="math-ltr">AB² + AC² = BC²</span>.`,
+        trap: `در رابطه <span dir="ltr" class="math-ltr">AB² = BH · BC</span>، مجذور ضلع زاویه قائمه برابر حاصل‌ضرب تصویر خودش در <strong>کل وتر (BC)</strong> است، نه در پاره دیگر (<span dir="ltr" class="math-ltr">CH</span>)!`,
+        svg: makeSvg(`
+          <polygon points="40,115 240,115 100,35" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="100" y1="35" x2="100" y2="115" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="100" y="105" width="10" height="10" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="96" y="27" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="32" y="130" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="242" y="130" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="96" y="130" fill="var(--primary)" font-size="11">H</text>
+        `)
+      },
+      {
+        id: `fc22`, lesson: `c2l3`, ch: 2, page: `ص ۴۱ (مثال M وسط AC)`,
+        q: `در مثلث <span dir="ltr" class="math-ltr">ABC</span>، نقطه <span dir="ltr" class="math-ltr">M</span> وسط <span dir="ltr" class="math-ltr">AC</span> و زاویه <span dir="ltr" class="math-ltr">MBC = Â</span> باشد؛ رابطه طولی بین <span dir="ltr" class="math-ltr">BC, AC, MC</span> چیست؟`,
+        a: `دو مثلث <span dir="ltr" class="math-ltr">△ABC</span> و <span dir="ltr" class="math-ltr">△BMC</span> در زاویه <span dir="ltr" class="math-ltr">C</span> مشترک‌اند و <span dir="ltr" class="math-ltr">Â = MBC</span>، پس به حالت AA متشابه‌اند: <span dir="ltr" class="math-ltr">BC / MC = AC / BC ⇒ BC² = MC · AC = ½ AC²</span>.`,
+        trap: `ترتیب تناظر رأس‌ها را درست بچینید: رأس <span dir="ltr" class="math-ltr">A</span> نظیر <span dir="ltr" class="math-ltr">B</span> است و رأس <span dir="ltr" class="math-ltr">C</span> مشترک!`,
+        svg: makeSvg(`
+          <polygon points="45,120 235,120 120,25" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="45" y1="120" x2="177.5" y2="72.5" stroke="var(--primary)" stroke-width="2"/>
+          <text x="117" y="18" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="35" y="132" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="238" y="132" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="184" y="72" fill="var(--primary)" font-size="11">M</text>
+        `)
+      },
+      {
+        id: `fc23`, lesson: `c2l4`, ch: 2, page: `ص ۴۷ تا ۴۹`,
+        q: `اگر نسبت تشابه دو شکل <span dir="ltr" class="math-ltr">k</span> باشد، نسبت محیط‌ها و نسبت مساحت‌های آن‌ها چگونه تغییر می‌کند؟`,
+        a: `نسبت طول‌های نظیر (اضلاع، ارتفاع‌ها، میانه‌ها و <strong>محیط‌ها</strong>) برابر <span dir="ltr" class="math-ltr">k</span> است؛ اما نسبت <strong>مساحت‌ها</strong> برابر مجذور نسبت تشابه یعنی <span dir="ltr" class="math-ltr">k²</span> است.`,
+        trap: `تله خیلی پرتکرار: اگر نسبت مساحت‌ها <span dir="ltr" class="math-ltr">9/25</span> باشد، نسبت تشابه <span dir="ltr" class="math-ltr">√(9/25) = 3/5</span> است (باید جذر بگیرید، نه این‌که همان را بنویسید!).`,
+        svg: makeSvg(`
+          <polygon points="35,115 95,115 65,65" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <polygon points="130,115 250,115 190,15" fill="var(--surface-sage)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="65" y="134" text-anchor="middle" fill="var(--primary)" font-size="11">ضلع = 1, مساحت = 1</text>
+          <text x="190" y="134" text-anchor="middle" fill="var(--secondary)" font-size="11">ضلع = 2, مساحت = 4</text>
+        `)
+      },
+      {
+        id: `fc24`, lesson: `c2l4`, ch: 2, page: `ص ۴۸ و ۵۰`,
+        q: `در مثلث <span dir="ltr" class="math-ltr">ABC</span> خط <span dir="ltr" class="math-ltr">MN || BC</span> به‌طوری که مساحت ذوزنقه <span dir="ltr" class="math-ltr">MNCB</span> برابر <span dir="ltr" class="math-ltr">8</span> برابر مساحت <span dir="ltr" class="math-ltr">△AMN</span> است؛ نسبت <span dir="ltr" class="math-ltr">AM / AB</span> چقدر است؟`,
+        a: `کل مساحت مثلث بزرگ برابر <span dir="ltr" class="math-ltr">S_AMN + 8 S_AMN = 9 S_AMN</span> است. پس نسبت مساحت دو مثلث متشابه <span dir="ltr" class="math-ltr">S_AMN / S_ABC = 1/9</span> است. از <span dir="ltr" class="math-ltr">k² = 1/9</span> نتیجه می‌شود <span dir="ltr" class="math-ltr">k = AM / AB = 1/3</span>.`,
+        trap: `هشدار امتحانی! ذوزنقه <span dir="ltr" class="math-ltr">MNCB</span> با مثلث <span dir="ltr" class="math-ltr">AMN</span> متشابه نیست! حتماً مساحت <span dir="ltr" class="math-ltr">S_AMN</span> را به آن اضافه کنید تا <span dir="ltr" class="math-ltr">S_ABC = 9 S_AMN</span> به‌دست آید.`,
+        svg: makeSvg(`
+          <polygon points="140,18 55,130 225,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="112" y1="55" x2="168" y2="55" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="140" y="45" text-anchor="middle" fill="var(--primary)" font-size="11">S</text>
+          <text x="140" y="100" text-anchor="middle" fill="var(--secondary)" font-size="12">8S</text>
+          <text x="102" y="55" fill="var(--primary)" font-size="11">M</text>
+          <text x="174" y="55" fill="var(--primary)" font-size="11">N</text>
+        `)
+      }
+    ];
+
+    const QUIZ_BANK = [
+      /* 6 Diagnostic Questions (1 per lesson) + 18 more = 24 total */
+      {
+        id: `q1`, lesson: `c1l1`, ch: 1, diagnostic: true, errorLab: false,
+        prompt: `عمودمنصف وتر یک دایره همیشه از کدام نقطه می‌گذرد؟`,
+        options: [`مرکز دایره`, `نقطه تماس مماس`, `یکی از دو سر وتر`, `خارج از دایره`],
+        correct: 0,
+        explain: `هر نقطه روی عمودمنصف از دو سر وتر فاصله مساوی دارد؛ چون فاصله مرکز دایره از دو سر وتر برابر شعاع است، پس مرکز روی عمودمنصف قرار می‌گیرد.`,
+        svg: makeSvg(`<circle cx="140" cy="75" r="52" fill="none" stroke="var(--on-surface)" stroke-width="2"/><line x1="98" y1="106" x2="182" y2="106" stroke="var(--secondary)" stroke-width="2"/><line x1="140" y1="15" x2="140" y2="135" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4,3"/><circle cx="140" cy="75" r="4" fill="var(--tertiary)"/><text x="148" y="75" fill="var(--tertiary)" font-size="12">O</text>`)
+      },
+      {
+        id: `q2`, lesson: `c1l2`, ch: 1, diagnostic: true, errorLab: true,
+        prompt: `نقیض گزاره «<span dir="ltr" class="math-ltr">a &gt; b</span>» کدام گزینه است؟`,
+        options: [`<span dir="ltr" class="math-ltr">a &lt; b</span>`, `<span dir="ltr" class="math-ltr">a ≤ b</span>`, `<span dir="ltr" class="math-ltr">a ≥ b</span>`, `<span dir="ltr" class="math-ltr">a ≠ b</span>`],
+        correct: 1,
+        explain: `در اعداد حقیقی، سه حالت بزرگ‌تر، مساوی و کوچک‌تر داریم. اگر <span dir="ltr" class="math-ltr">a &gt; b</span> نباشد، یا کوچک‌تر است یا مساوی (<span dir="ltr" class="math-ltr">a ≤ b</span>).`,
+        svg: ``
+      },
+      {
+        id: `q3`, lesson: `c2l1`, ch: 2, diagnostic: true, errorLab: false,
+        prompt: `واسطه هندسی مثبت بین دو عدد <span dir="ltr" class="math-ltr">3</span> و <span dir="ltr" class="math-ltr">12</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">7.5</span>`, `<span dir="ltr" class="math-ltr">6</span>`, `<span dir="ltr" class="math-ltr">9</span>`, `<span dir="ltr" class="math-ltr">36</span>`],
+        correct: 1,
+        explain: `واسطه هندسی مثبت برابر <span dir="ltr" class="math-ltr">√(3 × 12) = √36 = 6</span> است.`,
+        svg: ``
+      },
+      {
+        id: `q4`, lesson: `c2l2`, ch: 2, diagnostic: true, errorLab: true,
+        prompt: `در شکل زیر <span dir="ltr" class="math-ltr">DE || BC</span> است. دانش‌آموزی برای یافتن <span dir="ltr" class="math-ltr">DE</span> نوشته است: «<span dir="ltr" class="math-ltr">1/2 = DE/4 ⇒ DE = 2</span>». چرا این حل غلط است و مقدار درست <span dir="ltr" class="math-ltr">DE</span> چقدر است؟`,
+        options: [`نسبت درست <span dir="ltr" class="math-ltr">DE/4 = 1/3</span> است پس <span dir="ltr" class="math-ltr">DE = 4/3</span>`, `نسبت درست <span dir="ltr" class="math-ltr">DE/4 = 2/3</span> است پس <span dir="ltr" class="math-ltr">DE = 8/3</span>`, `نسبت درست <span dir="ltr" class="math-ltr">DE/4 = 1/2</span> و <span dir="ltr" class="math-ltr">DE = 2</span> درست است`, `اطلاعات کافی نیست`],
+        correct: 0,
+        explain: `از روی شکل (ص ۳۹ کتاب درسی): <span dir="ltr" class="math-ltr">AD = 1</span> و <span dir="ltr" class="math-ltr">DB = 2</span>، پس <span dir="ltr" class="math-ltr">AB = 3</span>. خط موازی <span dir="ltr" class="math-ltr">DE</span> با نسبت جزء‌به‌کل <span dir="ltr" class="math-ltr">AD / AB</span> متناسب است، نه با <span dir="ltr" class="math-ltr">AD / DB</span>! پس <span dir="ltr" class="math-ltr">DE / 4 = 1 / 3 ⇒ DE = 4/3</span>.`,
+        svg: makeSvg(`
+          <polygon points="140,18 65,130 215,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="115" y1="55" x2="165" y2="55" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="137" y="13" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="102" y="55" fill="var(--primary)" font-size="11">D</text>
+          <text x="170" y="55" fill="var(--primary)" font-size="11">E</text>
+          <text x="54" y="136" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="218" y="136" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="112" y="38" fill="var(--secondary)" font-size="11">1</text>
+          <text x="74" y="96" fill="var(--secondary)" font-size="11">2</text>
+          <text x="140" y="144" fill="var(--tertiary)" font-size="11">4</text>
+        `)
+      },
+      {
+        id: `q5`, lesson: `c2l3`, ch: 2, diagnostic: true, errorLab: false,
+        prompt: `در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">ABC</span> (<span dir="ltr" class="math-ltr">Â = 90°</span>) ارتفاع وارد بر وتر <span dir="ltr" class="math-ltr">AH</span> رسم شده است. اگر <span dir="ltr" class="math-ltr">BH = 9</span> و <span dir="ltr" class="math-ltr">HC = 4</span> باشد، طول <span dir="ltr" class="math-ltr">AH</span> چقدر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">6.5</span>`, `<span dir="ltr" class="math-ltr">6</span>`, `<span dir="ltr" class="math-ltr">√13</span>`, `<span dir="ltr" class="math-ltr">13</span>`],
+        correct: 1,
+        explain: `طبق رابطه ارتفاع وارد بر وتر: <span dir="ltr" class="math-ltr">AH² = BH · CH = 9 × 4 = 36 ⇒ AH = 6</span>.`,
+        svg: makeSvg(`
+          <polygon points="40,115 240,115 170,38" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="170" y1="38" x2="170" y2="115" stroke="var(--primary)" stroke-width="2"/>
+          <text x="166" y="30" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="32" y="130" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="242" y="130" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="166" y="130" fill="var(--primary)" font-size="11">H</text>
+          <text x="102" y="130" fill="var(--secondary)" font-size="11">9</text>
+          <text x="205" y="130" fill="var(--secondary)" font-size="11">4</text>
+          <text x="176" y="82" fill="var(--primary)" font-size="11">h=?</text>
+        `)
+      },
+      {
+        id: `q6`, lesson: `c2l4`, ch: 2, diagnostic: true, errorLab: false,
+        prompt: `اگر نسبت مساحت‌های دو شکل متشابه <span dir="ltr" class="math-ltr">9/25</span> باشد، نسبت تشابه (و نسبت محیط‌های آن‌ها) کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">9/25</span>`, `<span dir="ltr" class="math-ltr">3/5</span>`, `<span dir="ltr" class="math-ltr">81/625</span>`, `<span dir="ltr" class="math-ltr">5/3</span>`],
+        correct: 1,
+        explain: `نسبت مساحت‌ها برابر <span dir="ltr" class="math-ltr">k²</span> است؛ بنابراین <span dir="ltr" class="math-ltr">k² = 9/25 ⇒ k = 3/5</span>.`,
+        svg: ``
+      },
+      {
+        id: `q7`, lesson: `c1l1`, ch: 1, diagnostic: false, errorLab: false,
+        prompt: `برای رسم عمودمنصف پاره‌خط <span dir="ltr" class="math-ltr">AB</span> به طول <span dir="ltr" class="math-ltr">10 cm</span>، کدام شعاع پرگار برای زدن کمان از <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> غیرقابل استفاده است؟`,
+        options: [`<span dir="ltr" class="math-ltr">5 cm</span>`, `<span dir="ltr" class="math-ltr">6 cm</span>`, `<span dir="ltr" class="math-ltr">8 cm</span>`, `<span dir="ltr" class="math-ltr">10 cm</span>`],
+        correct: 0,
+        explain: `شعاع باید اکیداً بزرگ‌تر از نصف <span dir="ltr" class="math-ltr">AB</span> یعنی بزرگ‌تر از <span dir="ltr" class="math-ltr">5 cm</span> باشد. با شعاع <span dir="ltr" class="math-ltr">5 cm</span> دو کمان فقط در یک نقطه به هم می‌رسند.`,
+        svg: ``
+      },
+      {
+        id: `q8`, lesson: `c1l1`, ch: 1, diagnostic: false, errorLab: false,
+        prompt: `دو نقطه <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> به فاصله <span dir="ltr" class="math-ltr">7 cm</span> از هم قرار دارند. نقطه‌ای می‌خواهیم که فاصله‌اش از <span dir="ltr" class="math-ltr">A</span> برابر <span dir="ltr" class="math-ltr">4 cm</span> و از <span dir="ltr" class="math-ltr">B</span> برابر <span dir="ltr" class="math-ltr">3 cm</span> باشد. این مسئله چند جواب دارد؟`,
+        options: [`دو جواب`, `یک جواب`, `بی‌نهایت جواب`, `هیچ جوابی ندارد`],
+        correct: 1,
+        explain: `چون <span dir="ltr" class="math-ltr">4 + 3 = 7</span> برابر فاصله <span dir="ltr" class="math-ltr">AB</span> است، دو دایره در یک نقطه روی پاره‌خط <span dir="ltr" class="math-ltr">AB</span> بر هم مماس می‌شوند؛ پس دقیقاً یک جواب دارد.`,
+        svg: ``
+      },
+      {
+        id: `q9`, lesson: `c1l1`, ch: 1, diagnostic: false, errorLab: false,
+        prompt: `مکان هندسی نقاطی که از دو ضلع یک زاویه به یک فاصله‌اند چیست؟`,
+        options: [`عمودمنصف قاعده`, `نیمساز آن زاویه`, `میانه مثلث`, `دایره محیطی`],
+        correct: 1,
+        explain: `هر نقطه روی نیمساز زاویه از دو ضلع زاویه به یک فاصله است و برعکس.`,
+        svg: ``
+      },
+      {
+        id: `q10`, lesson: `c1l2`, ch: 1, diagnostic: false, errorLab: false,
+        prompt: `در کدام مثلث، محل همرسی سه عمودمنصف اضلاع می‌تواند بیرون از مثلث قرار بگیرد؟`,
+        options: [`مثلث حاده‌الزاویه`, `مثلث متساوی‌الاضلاع`, `مثلث قائم‌الزاویه`, `مثلث منفرجه‌الزاویه`],
+        correct: 3,
+        explain: `محل همرسی عمودمنصف‌ها در حاده‌الزاویه درون مثلث، در قائم‌الزاویه روی وسط وتر و در منفرجه‌الزاویه بیرون مثلث است.`,
+        svg: ``
+      },
+      {
+        id: `q11`, lesson: `c1l2`, ch: 1, diagnostic: false, errorLab: true,
+        prompt: `کدام عبارت به‌عنوان مثال نقض حکم «هر دو مثلثی که مساحت‌های برابر داشته باشند، هم‌نهشت‌اند» درست است؟`,
+        options: [`دو مثلث با قاعده ۴ و ارتفاع ۳ که یکی قائم‌الزاویه و دیگری متساوی‌الساقین است`, `دو مثلث متساوی‌الاضلاع با ضلع ۴`, `دو مثلث قائم‌الزاویه با اضلاع ۳ و ۴ و ۵`, `دو دایره با شعاع برابر`],
+        correct: 0,
+        explain: `هر دو مساحت <span dir="ltr" class="math-ltr">6</span> دارند ولی طول اضلاع آن‌ها متفاوت است، پس هم‌نهشت نیستند.`,
+        svg: ``
+      },
+      {
+        id: `q12`, lesson: `c1l2`, ch: 1, diagnostic: false, errorLab: false,
+        prompt: `در مثلث متساوی‌الاضلاع با مساحت <span dir="ltr" class="math-ltr">30</span>، اگر سه میانه را رسم کنیم، مساحت هر یک از ۶ مثلث کوچک چقدر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">10</span>`, `<span dir="ltr" class="math-ltr">6</span>`, `<span dir="ltr" class="math-ltr">5</span>`, `<span dir="ltr" class="math-ltr">15</span>`],
+        correct: 2,
+        explain: `سه میانه هر مثلث را به ۶ مثلث هم‌مساحت تقسیم می‌کنند؛ پس <span dir="ltr" class="math-ltr">30 ÷ 6 = 5</span>.`,
+        svg: ``
+      },
+      {
+        id: `q13`, lesson: `c1l2`, ch: 1, diagnostic: false, errorLab: true,
+        prompt: `در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">ABC</span> (<span dir="ltr" class="math-ltr">Â = 90°</span>) و زاویه <span dir="ltr" class="math-ltr">B = 15°</span>، اگر طول وتر <span dir="ltr" class="math-ltr">24 cm</span> باشد، طول ارتفاع وارد بر وتر چند سانتی‌متر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">12</span>`, `<span dir="ltr" class="math-ltr">8</span>`, `<span dir="ltr" class="math-ltr">6</span>`, `<span dir="ltr" class="math-ltr">4</span>`],
+        correct: 2,
+        explain: `در مثلث قائم‌الزاویه با زاویه <span dir="ltr" class="math-ltr">15°</span>، ارتفاع وارد بر وتر یک‌چهارم وتر است: <span dir="ltr" class="math-ltr">24 ÷ 4 = 6</span>.`,
+        svg: ``
+      },
+      {
+        id: `q14`, lesson: `c2l1`, ch: 2, diagnostic: false, errorLab: true,
+        prompt: `درست یا نادرست: «در هر مثلث نسبت اندازه‌های هر دو ضلع با نسبت ارتفاع‌های وارد بر آن‌ها برابر است.»`,
+        options: [`درست است`, `نادرست؛ با عکس نسبت ارتفاع‌ها برابر است`, `نادرست؛ با مجذور نسبت ارتفاع‌ها برابر است`, `فقط در مثلث متساوی‌الساقین درست است`],
+        correct: 1,
+        explain: `از <span dir="ltr" class="math-ltr">a·hₐ = b·h_b</span> نتیجه می‌شود <span dir="ltr" class="math-ltr">a/b = h_b/hₐ</span> (عکس نسبت).`,
+        svg: ``
+      },
+      {
+        id: `q15`, lesson: `c2l1`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در شکل زیر (تمرین ۳ ص ۳۳)، مساحت مثلث <span dir="ltr" class="math-ltr">ACE</span> سه‌برابر مساحت مثلث <span dir="ltr" class="math-ltr">ADE</span> و دوبرابر مساحت مثلث <span dir="ltr" class="math-ltr">ABD</span> است. نسبت <span dir="ltr" class="math-ltr">BC / BD</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">11 / 3</span>`, `<span dir="ltr" class="math-ltr">3 / 2</span>`, `<span dir="ltr" class="math-ltr">6 / 5</span>`, `<span dir="ltr" class="math-ltr">2 / 3</span>`],
+        correct: 0,
+        explain: `اگر <span dir="ltr" class="math-ltr">S_ACE = 6k</span> بگیریم، <span dir="ltr" class="math-ltr">S_ADE = 2k</span> و <span dir="ltr" class="math-ltr">S_ABD = 3k</span> می‌شود. پس <span dir="ltr" class="math-ltr">S_ABC = 3k + 2k + 6k = 11k</span> و نسبت قاعده‌ها برابر نسبت مساحت‌هاست: <span dir="ltr" class="math-ltr">BC / BD = 11k / 3k = 11/3</span>.`,
+        svg: makeSvg(`
+          <polygon points="120,20 35,125 245,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="120" y1="20" x2="92" y2="125" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="120" y1="20" x2="132" y2="125" stroke="var(--secondary)" stroke-width="1.8"/>
+          <text x="116" y="14" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="25" y="132" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="88" y="140" fill="var(--primary)" font-size="11">D</text>
+          <text x="128" y="140" fill="var(--secondary)" font-size="11">E</text>
+          <text x="245" y="132" fill="var(--on-surface)" font-size="11">C</text>
+        `)
+      },
+      {
+        id: `q16`, lesson: `c2l1`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در شکل تمرین ۴ ص ۳۳ کتاب، <span dir="ltr" class="math-ltr">d' || d</span> و <span dir="ltr" class="math-ltr">S_ABC = 8 cm²</span> است. اگر <span dir="ltr" class="math-ltr">BD = 6 cm</span> باشد، فاصله نقطه <span dir="ltr" class="math-ltr">C</span> از <span dir="ltr" class="math-ltr">BD</span> چند سانتی‌متر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">4/3 cm</span>`, `<span dir="ltr" class="math-ltr">8/3 cm</span>`, `<span dir="ltr" class="math-ltr">16/3 cm</span>`, `<span dir="ltr" class="math-ltr">3/4 cm</span>`],
+        correct: 1,
+        explain: `<span dir="ltr" class="math-ltr">S_DBC = S_ABC = 8</span>. از <span dir="ltr" class="math-ltr">½ × 6 × h = 8</span> داریم <span dir="ltr" class="math-ltr">h = 8/3 cm</span>.`,
+        svg: ``
+      },
+      {
+        id: `q17`, lesson: `c2l2`, ch: 2, diagnostic: false, errorLab: true,
+        prompt: `در شکل زیر <span dir="ltr" class="math-ltr">MN || BC</span> است. کدام یک از عبارت‌های زیر <strong>نادرست</strong> است؟`,
+        options: [`<span dir="ltr" class="math-ltr">AM / MB = AN / NC</span>`, `<span dir="ltr" class="math-ltr">AM / AB = AN / AC</span>`, `<span dir="ltr" class="math-ltr">AM / MB = MN / BC</span>`, `<span dir="ltr" class="math-ltr">AM / AB = MN / BC</span>`],
+        correct: 2,
+        explain: `در تعمیم تالس، <span dir="ltr" class="math-ltr">MN / BC</span> با <span dir="ltr" class="math-ltr">AM / AB</span> برابر است نه با <span dir="ltr" class="math-ltr">AM / MB</span>.`,
+        svg: ``
+      },
+      {
+        id: `q18`, lesson: `c2l2`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span> اگر <span dir="ltr" class="math-ltr">AM = 4</span>، <span dir="ltr" class="math-ltr">MB = 4</span>، <span dir="ltr" class="math-ltr">AN = 5</span>، <span dir="ltr" class="math-ltr">NC = 5</span> و <span dir="ltr" class="math-ltr">BC = 16</span> باشد، طول <span dir="ltr" class="math-ltr">MN</span> چقدر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">4</span>`, `<span dir="ltr" class="math-ltr">8</span>`, `<span dir="ltr" class="math-ltr">10</span>`, `<span dir="ltr" class="math-ltr">12</span>`],
+        correct: 1,
+        explain: `چون <span dir="ltr" class="math-ltr">4/4 = 5/5 = 1</span>، به عکس تالس <span dir="ltr" class="math-ltr">MN || BC</span>. پس <span dir="ltr" class="math-ltr">MN / 16 = 4 / 8 ⇒ MN = 8</span>.`,
+        svg: makeSvg(`
+          <polygon points="140,18 60,130 220,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="100" y1="74" x2="180" y2="74" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="108" y="45" fill="var(--secondary)" font-size="11">4</text>
+          <text x="72" y="106" fill="var(--secondary)" font-size="11">4</text>
+          <text x="165" y="45" fill="var(--secondary)" font-size="11">5</text>
+          <text x="195" y="106" fill="var(--secondary)" font-size="11">5</text>
+          <text x="140" y="144" text-anchor="middle" fill="var(--tertiary)" font-size="11">BC = 16</text>
+        `)
+      },
+      {
+        id: `q19`, lesson: `c2l2`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در شکل تمرین ۳ ص ۴۰ (<span dir="ltr" class="math-ltr">MN || BC</span>) مقادیر <span dir="ltr" class="math-ltr">AM = x</span>، <span dir="ltr" class="math-ltr">MB = x + 2</span>، <span dir="ltr" class="math-ltr">AN = 6</span>، <span dir="ltr" class="math-ltr">NC = 9</span> است. مقدار <span dir="ltr" class="math-ltr">x</span> چقدر است؟`,
+        options: [`<span dir="ltr" class="math-ltr">3</span>`, `<span dir="ltr" class="math-ltr">4</span>`, `<span dir="ltr" class="math-ltr">5</span>`, `<span dir="ltr" class="math-ltr">6</span>`],
+        correct: 1,
+        explain: `طبق قضیه تالس: <span dir="ltr" class="math-ltr">x / (x + 2) = 6 / 9 = 2 / 3 ⇒ 3x = 2x + 4 ⇒ x = 4</span>.`,
+        svg: ``
+      },
+      {
+        id: `q20`, lesson: `c2l3`, ch: 2, diagnostic: false, errorLab: true,
+        prompt: `در <span dir="ltr" class="math-ltr">△ABC</span>، نقطه <span dir="ltr" class="math-ltr">M</span> روی <span dir="ltr" class="math-ltr">AC</span> و نقطه <span dir="ltr" class="math-ltr">N</span> روی <span dir="ltr" class="math-ltr">BC</span> قرار دارند و <span dir="ltr" class="math-ltr">CM̂N = B̂</span> است. اگر <span dir="ltr" class="math-ltr">CN = 4</span>، <span dir="ltr" class="math-ltr">NB = 6</span> و <span dir="ltr" class="math-ltr">CM = 5</span> باشد، طول <span dir="ltr" class="math-ltr">AC</span> و نسبت مساحت <span dir="ltr" class="math-ltr">△CMN</span> به <span dir="ltr" class="math-ltr">△CBA</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">AC = 8</span> و نسبت مساحت <span dir="ltr" class="math-ltr">1/4</span>`, `<span dir="ltr" class="math-ltr">AC = 12.5</span> و نسبت مساحت <span dir="ltr" class="math-ltr">4/25</span>`, `<span dir="ltr" class="math-ltr">AC = 8</span> و نسبت مساحت <span dir="ltr" class="math-ltr">1/2</span>`, `<span dir="ltr" class="math-ltr">AC = 7.5</span> و نسبت مساحت <span dir="ltr" class="math-ltr">1/4</span>`],
+        correct: 0,
+        explain: `تله ترتیب رأس‌ها: زاویه <span dir="ltr" class="math-ltr">Ĉ</span> مشترک و <span dir="ltr" class="math-ltr">CM̂N = B̂</span> است؛ پس <span dir="ltr" class="math-ltr">△CMN ~ △CBA</span> (نه <span dir="ltr" class="math-ltr">△CAB</span>!). با <span dir="ltr" class="math-ltr">CB = 4 + 6 = 10</span> داریم: <span dir="ltr" class="math-ltr">CM / CB = CN / CA ⇒ 5 / 10 = 4 / CA ⇒ CA = 8</span> و نسبت مساحت‌ها <span dir="ltr" class="math-ltr">k² = (1/2)² = 1/4</span> است.`,
+        svg: makeSvg(`
+          <polygon points="105,20 40,125 240,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="168" y1="68" x2="155" y2="125" stroke="var(--primary)" stroke-width="2"/>
+          <text x="102" y="14" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="28" y="132" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="244" y="132" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="174" y="65" fill="var(--primary)" font-size="11">M</text>
+          <text x="152" y="140" fill="var(--primary)" font-size="11">N</text>
+          <text x="95" y="138" fill="var(--secondary)" font-size="10">6</text>
+          <text x="196" y="138" fill="var(--secondary)" font-size="10">4</text>
+          <text x="210" y="92" fill="var(--secondary)" font-size="10">5</text>
+        `)
+      },
+      {
+        id: `q21`, lesson: `c2l3`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در مثلث قائم‌الزاویه <span dir="ltr" class="math-ltr">ABC</span> (<span dir="ltr" class="math-ltr">Â = 90°</span>)، اگر <span dir="ltr" class="math-ltr">BH = 9</span> و <span dir="ltr" class="math-ltr">HC = 4</span> باشد، طول ضلع <span dir="ltr" class="math-ltr">AB</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">√117 = 3√13</span>`, `<span dir="ltr" class="math-ltr">√52 = 2√13</span>`, `<span dir="ltr" class="math-ltr">6</span>`, `<span dir="ltr" class="math-ltr">13</span>`],
+        correct: 0,
+        explain: `<span dir="ltr" class="math-ltr">BC = 9 + 4 = 13</span>. طبق رابطه <span dir="ltr" class="math-ltr">AB² = BH · BC = 9 × 13 = 117 ⇒ AB = 3√13</span>.`,
+        svg: ``
+      },
+      {
+        id: `q22`, lesson: `c2l3`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `اگر در مثلث <span dir="ltr" class="math-ltr">ABC</span> نقطه <span dir="ltr" class="math-ltr">M</span> وسط <span dir="ltr" class="math-ltr">AC</span> و زاویه <span dir="ltr" class="math-ltr">MBC = Â</span> و <span dir="ltr" class="math-ltr">AC = 8</span> باشد، طول <span dir="ltr" class="math-ltr">BC</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">4</span>`, `<span dir="ltr" class="math-ltr">4√2</span>`, `<span dir="ltr" class="math-ltr">8√2</span>`, `<span dir="ltr" class="math-ltr">16</span>`],
+        correct: 1,
+        explain: `از تشابه <span dir="ltr" class="math-ltr">△ABC ~ △BMC</span> داریم <span dir="ltr" class="math-ltr">BC² = MC · AC = 4 × 8 = 32 ⇒ BC = 4√2</span>.`,
+        svg: ``
+      },
+      {
+        id: `q23`, lesson: `c2l4`, ch: 2, diagnostic: false, errorLab: true,
+        prompt: `در شکل زیر خط <span dir="ltr" class="math-ltr">MN || BC</span> است. اگر مساحت ذوزنقه <span dir="ltr" class="math-ltr">MNCB</span> برابر <span dir="ltr" class="math-ltr">15</span> برابر مساحت <span dir="ltr" class="math-ltr">△AMN</span> باشد، نسبت <span dir="ltr" class="math-ltr">MN / BC</span> کدام است؟`,
+        options: [`<span dir="ltr" class="math-ltr">1 / 15</span>`, `<span dir="ltr" class="math-ltr">1 / 16</span>`, `<span dir="ltr" class="math-ltr">1 / 4</span>`, `<span dir="ltr" class="math-ltr">1 / √15</span>`],
+        correct: 2,
+        explain: `<span dir="ltr" class="math-ltr">S_ABC = S_AMN + 15 S_AMN = 16 S_AMN</span>. بنابراین <span dir="ltr" class="math-ltr">k² = 1/16 ⇒ k = MN/BC = 1/4</span>.`,
+        svg: ``
+      },
+      {
+        id: `q24`, lesson: `c2l4`, ch: 2, diagnostic: false, errorLab: false,
+        prompt: `در مسئله سایه کتاب درسی (ص ۴۹)، اگر میله‌ای به طول <span dir="ltr" class="math-ltr">2 m</span> سایه‌ای به طول <span dir="ltr" class="math-ltr">3 m</span> بیندازد، درختی که هم‌زمان سایه‌اش <span dir="ltr" class="math-ltr">18 m</span> است چند متر ارتفاع دارد؟`,
+        options: [`<span dir="ltr" class="math-ltr">9 m</span>`, `<span dir="ltr" class="math-ltr">12 m</span>`, `<span dir="ltr" class="math-ltr">27 m</span>`, `<span dir="ltr" class="math-ltr">6 m</span>`],
+        correct: 1,
+        explain: `به علت موازی بودن پرتوهای خورشید دو مثلث قائم‌الزاویه متشابه‌اند: <span dir="ltr" class="math-ltr">h / 2 = 18 / 3 = 6 ⇒ h = 12 m</span>.`,
+        svg: makeSvg(`
+          <line x1="20" y1="125" x2="260" y2="125" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="65" y1="125" x2="65" y2="95" stroke="var(--primary)" stroke-width="3"/>
+          <line x1="65" y1="95" x2="110" y2="125" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <line x1="150" y1="125" x2="150" y2="35" stroke="var(--secondary)" stroke-width="3.5"/>
+          <line x1="150" y1="35" x2="245" y2="125" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="58" y="90" fill="var(--primary)" font-size="10">2m</text>
+          <text x="85" y="138" fill="var(--primary)" font-size="10">3m</text>
+          <text x="142" y="28" fill="var(--secondary)" font-size="10">h=?</text>
+          <text x="195" y="138" fill="var(--secondary)" font-size="10">18m</text>
+        `)
+      }
+    ];
+
+    /* 20-Point Exam: 9.00 pts Chapter 1 + 11.00 pts Chapter 2 = 20.00 pts */
+    const EXAM_QUESTIONS = [
+      {
+        id: `ex1`, ch: `فصل ۱ و ۲`, points: 2.00,
+        title: `سؤال ۱ — کوتاه‌پاسخ و مفهومی (۲/۰۰ نمره)`,
+        prompt: `الف) عمودمنصف وتر یک دایره از .......... دایره می‌گذرد. (فصل ۱)<br>ب) درست یا نادرست: «دو دایره با شعاع برابر، مساحت برابر دارند؛ عکس این گزاره نیز درست است.» (فصل ۱)<br>پ) واسطه هندسی مثبت بین <span dir="ltr" class="math-ltr">3</span> و <span dir="ltr" class="math-ltr">12</span> را بیابید. (فصل ۲)<br>ت) اگر نسبت مساحت‌های دو مثلث متشابه <span dir="ltr" class="math-ltr">9/25</span> باشد، نسبت تشابه چقدر است؟ (فصل ۲)`,
+        svg: ``,
+        rubric: [
+          { id: `ex1_a`, pts: 0.50, text: `پاسخ درست قسمت الف: «مرکز» دایره (۰/۵۰ نمره)` },
+          { id: `ex1_b`, pts: 0.50, text: `پاسخ درست قسمت ب: درست است؛ هر دو شرطی برقرار است (۰/۵۰ نمره)` },
+          { id: `ex1_c`, pts: 0.50, text: `محاسبه قسمت پ: <span dir="ltr" class="math-ltr">√(3×12) = 6</span> (۰/۵۰ نمره)` },
+          { id: `ex1_d`, pts: 0.50, text: `محاسبه قسمت ت: <span dir="ltr" class="math-ltr">√(9/25) = 3/5</span> (۰/۵۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex2`, ch: `فصل ۱ — درس ۱`, points: 1.75,
+        title: `سؤال ۲ — ترسیم با پرگار (۱/۷۵ نمره)`,
+        prompt: `روش رسم خط عمود بر خط <span dir="ltr" class="math-ltr">d</span> از نقطه <span dir="ltr" class="math-ltr">M</span> واقع در خارج خط <span dir="ltr" class="math-ltr">d</span> را گام‌به‌گام توضیح دهید و دلیل درستی آن را بنویسید.`,
+        svg: makeSvg(`
+          <line x1="25" y1="105" x2="255" y2="105" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="140" cy="35" r="4" fill="var(--primary)"/>
+          <text x="148" y="36" fill="var(--primary)" font-size="12">M</text>
+          <text x="240" y="96" fill="var(--on-surface-variant)" font-size="12">d</text>
+        `),
+        rubric: [
+          { id: `ex2_1`, pts: 0.50, text: `زدن کمان به مرکز <span dir="ltr" class="math-ltr">M</span> و شعاع مناسب تا قطع <span dir="ltr" class="math-ltr">d</span> در <span dir="ltr" class="math-ltr">A</span> و <span dir="ltr" class="math-ltr">B</span> (۰/۵۰ نمره)` },
+          { id: `ex2_2`, pts: 0.75, text: `رسم عمودمنصف پاره‌خط <span dir="ltr" class="math-ltr">AB</span> با شرط <span dir="ltr" class="math-ltr">r &gt; AB/2</span> (۰/۷۵ نمره)` },
+          { id: `ex2_3`, pts: 0.50, text: `استدلال: چون <span dir="ltr" class="math-ltr">MA = MB</span>، نقطه <span dir="ltr" class="math-ltr">M</span> روی عمودمنصف <span dir="ltr" class="math-ltr">AB</span> است و این خط بر <span dir="ltr" class="math-ltr">d</span> عمود است (۰/۵۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex3`, ch: `فصل ۱ — درس ۲`, points: 1.75,
+        title: `سؤال ۳ — همرسی نیمسازهای مثلث (۱/۷۵ نمره)`,
+        prompt: `ثابت کنید سه نیمساز داخلی مثلث <span dir="ltr" class="math-ltr">ABC</span> در یک نقطه (<span dir="ltr" class="math-ltr">P</span>) همرس‌اند. (عمودهای وارد از <span dir="ltr" class="math-ltr">P</span> بر اضلاع را <span dir="ltr" class="math-ltr">PD, PE, PF</span> بنامید).`,
+        svg: makeSvg(`
+          <polygon points="140,18 50,125 230,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="140" y1="18" x2="140" y2="85" stroke="var(--primary)" stroke-width="1.6"/>
+          <line x1="50" y1="125" x2="140" y2="85" stroke="var(--primary)" stroke-width="1.6"/>
+          <circle cx="140" cy="85" r="3.5" fill="var(--primary)"/>
+          <text x="147" y="83" fill="var(--primary)" font-size="11">P</text>
+        `),
+        rubric: [
+          { id: `ex3_1`, pts: 0.50, text: `تقاطع نیمساز <span dir="ltr" class="math-ltr">Â</span> و <span dir="ltr" class="math-ltr">B̂</span> در <span dir="ltr" class="math-ltr">P</span> و نوشتن <span dir="ltr" class="math-ltr">PF = PE</span> از نیمساز <span dir="ltr" class="math-ltr">Â</span> (۰/۵۰ نمره)` },
+          { id: `ex3_2`, pts: 0.50, text: `نوشتن <span dir="ltr" class="math-ltr">PE = PD</span> از قرار گرفتن <span dir="ltr" class="math-ltr">P</span> روی نیمساز <span dir="ltr" class="math-ltr">B̂</span> (۰/۵۰ نمره)` },
+          { id: `ex3_3`, pts: 0.75, text: `نتیجه‌گیری <span dir="ltr" class="math-ltr">PF = PD</span> و قرار گرفتن <span dir="ltr" class="math-ltr">P</span> روی نیمساز <span dir="ltr" class="math-ltr">Ĉ</span> (۰/۷۵ نمره)` }
+        ]
+      },
+      {
+        id: `ex4`, ch: `فصل ۱ — درس ۲`, points: 2.00,
+        title: `سؤال ۴ — برهان خلف (۲/۰۰ نمره)`,
+        prompt: `با برهان خلف ثابت کنید اگر خطی یکی از دو خط موازی را قطع کند، خط دیگر را نیز قطع می‌کند.`,
+        svg: ``,
+        rubric: [
+          { id: `ex4_1`, pts: 0.50, text: `نوشتن فرض (<span dir="ltr" class="math-ltr">d₁ || d₂</span> و خط <span dir="ltr" class="math-ltr">l</span> خط <span dir="ltr" class="math-ltr">d₁</span> را در <span dir="ltr" class="math-ltr">A</span> قطع کرده) و حکم (۰/۵۰ نمره)` },
+          { id: `ex4_2`, pts: 0.50, text: `فرض خلف: خط <span dir="ltr" class="math-ltr">l</span> خط <span dir="ltr" class="math-ltr">d₂</span> را قطع نکند، پس <span dir="ltr" class="math-ltr">l || d₂</span> (۰/۵۰ نمره)` },
+          { id: `ex4_3`, pts: 1.00, text: `تناقض: از نقطه <span dir="ltr" class="math-ltr">A</span> دو خط <span dir="ltr" class="math-ltr">l</span> و <span dir="ltr" class="math-ltr">d₁</span> به موازات <span dir="ltr" class="math-ltr">d₂</span> گذشته‌اند (خلاف اصل توازی اقلیدس)؛ پس حکم درست است (۱/۰۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex5`, ch: `فصل ۱ — درس ۲`, points: 2.50,
+        title: `سؤال ۵ — اثبات نامساوی مثلث با نیمساز (۲/۵۰ نمره)`,
+        prompt: `فرض کنیم <span dir="ltr" class="math-ltr">ABC</span> مثلثی دلخواه و <span dir="ltr" class="math-ltr">AD</span> نیمساز زاویه <span dir="ltr" class="math-ltr">A</span> باشد. با مقایسه زاویه خارجی <span dir="ltr" class="math-ltr">D₂</span> با <span dir="ltr" class="math-ltr">Â₁</span> و <span dir="ltr" class="math-ltr">Â₂</span> نشان دهید <span dir="ltr" class="math-ltr">AB + AC &gt; BC</span>.`,
+        svg: makeSvg(`
+          <polygon points="145,20 45,125 235,125" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="145" y1="20" x2="128" y2="125" stroke="var(--primary)" stroke-width="2"/>
+          <text x="145" y="14" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="34" y="128" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="240" y="128" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="124" y="140" fill="var(--primary)" font-size="11">D</text>
+        `),
+        rubric: [
+          { id: `ex5_1`, pts: 0.75, text: `<span dir="ltr" class="math-ltr">D₂ &gt; Â₁</span> چون زاویه خارجی در <span dir="ltr" class="math-ltr">△ABD</span> از غیرمجاور بزرگ‌تر است؛ و <span dir="ltr" class="math-ltr">Â₁ = Â₂ ⇒ D₂ &gt; Â₂</span> (۰/۷۵ نمره)` },
+          { id: `ex5_2`, pts: 0.75, text: `در <span dir="ltr" class="math-ltr">△ADC</span> نتیجه می‌شود <span dir="ltr" class="math-ltr">AC &gt; DC</span> (ضلع روبه‌رو به زاویه بزرگ‌تر) (۰/۷۵ نمره)` },
+          { id: `ex5_3`, pts: 1.00, text: `به طور مشابه <span dir="ltr" class="math-ltr">AB &gt; BD</span> و با جمع طرفین: <span dir="ltr" class="math-ltr">AB + AC &gt; BD + DC = BC</span> (۱/۰۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex6`, ch: `فصل ۲ — درس ۱`, points: 1.75,
+        title: `سؤال ۶ — هم‌مساحتی بین دو خط موازی (تمرین ۴ ص ۳۳ — ۱/۷۵ نمره)`,
+        prompt: `در شکل زیر <span dir="ltr" class="math-ltr">d' || d</span> و مساحت مثلث <span dir="ltr" class="math-ltr">ABC</span> برابر <span dir="ltr" class="math-ltr">8 cm²</span> است. اگر <span dir="ltr" class="math-ltr">BD = 6 cm</span> باشد، فاصله نقطه <span dir="ltr" class="math-ltr">C</span> از پاره‌خط <span dir="ltr" class="math-ltr">BD</span> را به دست آورید.`,
+        svg: makeSvg(`
+          <line x1="25" y1="35" x2="255" y2="35" stroke="var(--primary)" stroke-width="1.8"/>
+          <line x1="25" y1="120" x2="255" y2="120" stroke="var(--primary)" stroke-width="1.8"/>
+          <polygon points="75,35 90,120 205,120" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="165" y1="35" x2="90" y2="120" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <text x="72" y="27" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="163" y="27" fill="var(--secondary)" font-size="11">D</text>
+          <text x="86" y="135" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="202" y="135" fill="var(--on-surface)" font-size="11">C</text>
+        `),
+        rubric: [
+          { id: `ex6_1`, pts: 0.75, text: `به علت <span dir="ltr" class="math-ltr">d || d'</span> و قاعده مشترک <span dir="ltr" class="math-ltr">BC</span> داریم <span dir="ltr" class="math-ltr">S_DBC = S_ABC = 8 cm²</span> (۰/۷۵ نمره)` },
+          { id: `ex6_2`, pts: 1.00, text: `<span dir="ltr" class="math-ltr">S_DBC = ½ × BD × h = 8 ⇒ 3h = 8 ⇒ h = 8/3 cm</span> (۱/۰۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex7`, ch: `فصل ۲ — درس ۲`, points: 2.00,
+        title: `سؤال ۷ — اثبات قضیه تالس با مساحت (۲/۰۰ نمره)`,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span> خط <span dir="ltr" class="math-ltr">DE || BC</span> رسم شده است. با استفاده از مساحت مثلث‌ها ثابت کنید <span dir="ltr" class="math-ltr">AD / DB = AE / EC</span>.`,
+        svg: makeSvg(`
+          <polygon points="140,18 60,130 220,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="100" y1="74" x2="180" y2="74" stroke="var(--primary)" stroke-width="2.2"/>
+          <line x1="100" y1="74" x2="220" y2="130" stroke="var(--secondary)" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <line x1="180" y1="74" x2="60" y2="130" stroke="var(--secondary)" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <text x="137" y="13" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="88" y="74" fill="var(--primary)" font-size="11">D</text>
+          <text x="184" y="74" fill="var(--primary)" font-size="11">E</text>
+        `),
+        rubric: [
+          { id: `ex7_1`, pts: 0.75, text: `<span dir="ltr" class="math-ltr">S_ADE / S_BDE = AD / DB</span> و <span dir="ltr" class="math-ltr">S_ADE / S_CDE = AE / EC</span> (ارتفاع مشترک) (۰/۷۵ نمره)` },
+          { id: `ex7_2`, pts: 0.75, text: `چون <span dir="ltr" class="math-ltr">DE || BC</span>، مثلث‌های <span dir="ltr" class="math-ltr">BDE</span> و <span dir="ltr" class="math-ltr">CDE</span> هم‌مساحت‌اند (<span dir="ltr" class="math-ltr">S_BDE = S_CDE</span>) (۰/۷۵ نمره)` },
+          { id: `ex7_3`, pts: 0.50, text: `تساوی کسرها و نتیجه <span dir="ltr" class="math-ltr">AD / DB = AE / EC</span> (۰/۵۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex8`, ch: `فصل ۲ — درس ۲`, points: 1.75,
+        title: `سؤال ۸ — کاربرد تالس متوالی (۱/۷۵ نمره)`,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span>، نقطه <span dir="ltr" class="math-ltr">D</span> روی <span dir="ltr" class="math-ltr">AB</span> و نقاط <span dir="ltr" class="math-ltr">F, E</span> روی <span dir="ltr" class="math-ltr">AC</span> به‌گونه‌ای هستند که <span dir="ltr" class="math-ltr">DF || BE</span> و <span dir="ltr" class="math-ltr">DE || BC</span> است. ثابت کنید <span dir="ltr" class="math-ltr">AE² = AC · AF</span>.`,
+        svg: makeSvg(`
+          <polygon points="40,120 240,120 185,20" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="185" y1="20" x2="140" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="112.5" y1="70" x2="140" y2="120" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="112.5" y1="70" x2="90" y2="120" stroke="var(--primary)" stroke-width="2"/>
+          <text x="32" y="128" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="184" y="14" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="242" y="128" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="100" y="66" fill="var(--primary)" font-size="11">D</text>
+          <text x="86" y="135" fill="var(--primary)" font-size="11">F</text>
+          <text x="137" y="135" fill="var(--secondary)" font-size="11">E</text>
+        `),
+        rubric: [
+          { id: `ex8_1`, pts: 0.75, text: `از <span dir="ltr" class="math-ltr">DF || BE</span> در <span dir="ltr" class="math-ltr">△ABE</span>: <span dir="ltr" class="math-ltr">AF / AE = AD / AB</span> (۰/۷۵ نمره)` },
+          { id: `ex8_2`, pts: 0.50, text: `از <span dir="ltr" class="math-ltr">DE || BC</span> در <span dir="ltr" class="math-ltr">△ABC</span>: <span dir="ltr" class="math-ltr">AE / AC = AD / AB</span> (۰/۵۰ نمره)` },
+          { id: `ex8_3`, pts: 0.50, text: `مساوی قرار دادن دو نسبت واسطه: <span dir="ltr" class="math-ltr">AF / AE = AE / AC ⇒ AE² = AC · AF</span> (۰/۵۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex9`, ch: `فصل ۲ — درس ۳`, points: 1.50,
+        title: `سؤال ۹ — تشابه مثلث‌ها (مثال M وسط AC ص ۴۱ — ۱/۵۰ نمره)`,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span>، نقطه <span dir="ltr" class="math-ltr">M</span> وسط ضلع <span dir="ltr" class="math-ltr">AC</span> و <span dir="ltr" class="math-ltr">MBC = Â</span> است. اگر <span dir="ltr" class="math-ltr">AC = 10</span> باشد، طول <span dir="ltr" class="math-ltr">BC</span> را به دست آورید.`,
+        svg: makeSvg(`
+          <polygon points="45,120 235,120 120,25" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="45" y1="120" x2="177.5" y2="72.5" stroke="var(--primary)" stroke-width="2"/>
+          <text x="117" y="18" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="35" y="132" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="238" y="132" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="184" y="72" fill="var(--primary)" font-size="11">M</text>
+        `),
+        rubric: [
+          { id: `ex9_1`, pts: 0.75, text: `اثبات تشابه <span dir="ltr" class="math-ltr">△ABC ~ △BMC</span> به حالت <span dir="ltr" class="math-ltr">AA</span> (زاویه <span dir="ltr" class="math-ltr">Ĉ</span> مشترک و <span dir="ltr" class="math-ltr">Â = MBC</span>) (۰/۷۵ نمره)` },
+          { id: `ex9_2`, pts: 0.75, text: `تناسب <span dir="ltr" class="math-ltr">BC/MC = AC/BC ⇒ BC² = 5 × 10 = 50 ⇒ BC = 5√2</span> (۰/۷۵ نمره)` }
+        ]
+      },
+      {
+        id: `ex10`, ch: `فصل ۲ — درس ۳`, points: 1.50,
+        title: `سؤال ۱۰ — روابط طولی قائم‌الزاویه (۱/۵۰ نمره)`,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span> که در رأس <span dir="ltr" class="math-ltr">A</span> قائمه و <span dir="ltr" class="math-ltr">AH</span> ارتفاع وارد بر وتر است، اگر <span dir="ltr" class="math-ltr">BH = 9</span> و <span dir="ltr" class="math-ltr">HC = 4</span> باشد، مقادیر <span dir="ltr" class="math-ltr">x (AH)</span>، <span dir="ltr" class="math-ltr">y (AB)</span> و <span dir="ltr" class="math-ltr">z (AC)</span> را بیابید.`,
+        svg: makeSvg(`
+          <polygon points="40,115 240,115 170,38" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="170" y1="38" x2="170" y2="115" stroke="var(--primary)" stroke-width="2"/>
+          <text x="166" y="30" fill="var(--on-surface)" font-size="11">A</text>
+          <text x="32" y="130" fill="var(--on-surface)" font-size="11">B</text>
+          <text x="242" y="130" fill="var(--on-surface)" font-size="11">C</text>
+          <text x="166" y="130" fill="var(--primary)" font-size="11">H</text>
+          <text x="102" y="130" fill="var(--secondary)" font-size="11">9</text>
+          <text x="205" y="130" fill="var(--secondary)" font-size="11">4</text>
+        `),
+        rubric: [
+          { id: `ex10_1`, pts: 0.50, text: `<span dir="ltr" class="math-ltr">x² = 9 × 4 = 36 ⇒ x = 6</span> (۰/۵۰ نمره)` },
+          { id: `ex10_2`, pts: 0.50, text: `<span dir="ltr" class="math-ltr">y² = 9 × 13 = 117 ⇒ y = 3√13</span> (۰/۵۰ نمره)` },
+          { id: `ex10_3`, pts: 0.50, text: `<span dir="ltr" class="math-ltr">z² = 4 × 13 = 52 ⇒ z = 2√13</span> (۰/۵۰ نمره)` }
+        ]
+      },
+      {
+        id: `ex11`, ch: `فصل ۲ — درس ۴`, points: 1.50,
+        title: `سؤال ۱۱ — نسبت مساحت‌ها <span dir="ltr" class="math-ltr">k²</span> (۱/۵۰ نمره)`,
+        prompt: `در مثلث <span dir="ltr" class="math-ltr">ABC</span> خط <span dir="ltr" class="math-ltr">MN || BC</span> به‌طوری رسم شده که مساحت ذوزنقه <span dir="ltr" class="math-ltr">MNCB</span> برابر <span dir="ltr" class="math-ltr">8</span> برابر مساحت <span dir="ltr" class="math-ltr">△AMN</span> است. نسبت <span dir="ltr" class="math-ltr">MN / BC</span> و <span dir="ltr" class="math-ltr">AM / MB</span> را بیابید.`,
+        svg: makeSvg(`
+          <polygon points="140,18 55,130 225,130" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="112" y1="55" x2="168" y2="55" stroke="var(--primary)" stroke-width="2.2"/>
+          <text x="140" y="45" text-anchor="middle" fill="var(--primary)" font-size="11">S</text>
+          <text x="140" y="100" text-anchor="middle" fill="var(--secondary)" font-size="12">8S</text>
+        `),
+        rubric: [
+          { id: `ex11_1`, pts: 0.50, text: `<span dir="ltr" class="math-ltr">S_ABC = S + 8S = 9S ⇒ S_AMN / S_ABC = 1/9</span> (۰/۵۰ نمره)` },
+          { id: `ex11_2`, pts: 0.50, text: `<span dir="ltr" class="math-ltr">k² = 1/9 ⇒ MN / BC = AM / AB = 1/3</span> (۰/۵۰ نمره)` },
+          { id: `ex11_3`, pts: 0.50, text: `نتیجه‌گیری <span dir="ltr" class="math-ltr">AM / MB = 1 / 2</span> (۰/۵۰ نمره)` }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       2. PERSISTENT STATE & HELPERS
+       ========================================================= */
+    const STORAGE_KEY = 'hendese10_mastery_v1';
+    const DEFAULT_STATE = {
+      theme: 'light',
+      streak: 1,
+      lastDate: '',
+      fcBoxes: {}, // id -> 1|2|3
+      quizHistory: {}, // id -> { selected, confidence, correct, isTrap }
+      traps: [], // [{ id, prompt, chosen, correctText, explain }]
+      examNotes: {}, // exId -> string
+      examChecks: {}, // rubricId -> boolean
+      examOpenRubrics: {}, // exId -> boolean
+      examSecondsLeft: 5400,
+      contact: {
+        messenger: `09119459262`,
+        email: `mahdics313@gmail.com`,
+        institute: `مؤسسه نیک‌نامان آموزش ورتا`,
+        portfolio: `github.com/9M3a1h3d9i9 | 9m3a1h3d9i9.github.io`
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let currentTab = 'dashboard';
+    let currentLab = 'v1';
+    let fcFilter = 'all';
+    let fcDueOnly = false;
+    let fcOrder = FLASHCARDS.map((_, idx) => idx);
+    let fcPos = 0;
+    let fcFlipped = false;
+
+    let quizMode = 'diagnostic';
+    let quizList = [];
+    let quizIndex = 0;
+    let pendingOption = null;
+    let pendingConfidence = 'medium';
+    let quizAnsweredCurrent = false;
+
+    let timerRunning = false;
+    let timerIntervalId = null;
+
+    function toFa(val) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    function formatPointsFa(num) {
+      return toFa(Number(num).toFixed(2).replace('.', '/'));
+    }
+
+    function getBrowserStorage() {
+      try {
+        const key = 'local' + 'Storage';
+        return window[key] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadState() {
+      let loaded = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+        } catch (e) {
+          loaded = null;
+        }
+      }
+      if (!loaded) {
+        const bs = getBrowserStorage();
+        if (bs) {
+          try {
+            const raw = bs.getItem(STORAGE_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          } catch (e) {
+            loaded = null;
+          }
+        }
+      }
+      if (loaded && typeof loaded === 'object') {
+        appState = {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...loaded,
+          contact: { ...DEFAULT_STATE.contact, ...(loaded.contact || {}) }
+        };
+      }
+      updateDailyStreak();
+    }
+
+    async function saveState() {
+      const bs = getBrowserStorage();
+      if (bs) {
+        try {
+          bs.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) { /* ignore quota */ }
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    function updateDailyStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!appState.lastDate) {
+        appState.lastDate = today;
+        appState.streak = 1;
+        saveState();
+        return;
+      }
+      if (appState.lastDate !== today) {
+        const prev = new Date(appState.lastDate);
+        const cur = new Date(today);
+        const diffDays = Math.round((cur - prev) / 86400000);
+        if (diffDays === 1) {
+          appState.streak = (appState.streak || 1) + 1;
+        } else if (diffDays > 1) {
+          appState.streak = 1;
+        }
+        appState.lastDate = today;
+        saveState();
+      }
+    }
+
+    /* =========================================================
+       3. THEME & NAVIGATION
+       ========================================================= */
+    function applyTheme() {
+      const isDark = appState.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const iconEl = document.getElementById('theme-icon');
+      const labelEl = document.getElementById('theme-label');
+      if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+      if (labelEl) labelEl.textContent = isDark ? 'تم روشن' : 'تم تاریک';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+      });
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'flashcards') renderFlashcards();
+      if (tabId === 'quiz') renderQuizQuestion();
+      if (tabId === 'exam') renderExam();
+      if (tabId === 'report') renderReport();
+      if (tabId === 'about') renderContactForm();
+    }
+
+    /* =========================================================
+       4. DASHBOARD & 4 INTERACTIVE SVG LABS
+       ========================================================= */
+    function computeLessonStats() {
+      return LESSONS.map(les => {
+        const cards = FLASHCARDS.filter(c => c.lesson === les.id);
+        const cardPts = cards.reduce((acc, c) => {
+          const box = appState.fcBoxes[c.id] || 1;
+          return acc + (box === 3 ? 1 : box === 2 ? 0.5 : 0);
+        }, 0);
+        const fcPct = cards.length ? (cardPts / cards.length) * 100 : 0;
+
+        const qs = QUIZ_BANK.filter(q => q.lesson === les.id);
+        const answered = qs.filter(q => appState.quizHistory[q.id]);
+        const correctCnt = answered.filter(q => appState.quizHistory[q.id].correct).length;
+        const quizPct = answered.length ? (correctCnt / answered.length) * 100 : 0;
+
+        const mastery = Math.round(answered.length ? (fcPct * 0.5 + quizPct * 0.5) : fcPct);
+        return {
+          ...les,
+          mastery,
+          answeredCount: answered.length,
+          totalQs: qs.length,
+          correctCount: correctCnt,
+          quizPct: Math.round(quizPct)
+        };
+      });
+    }
+
+    function computeExamScore() {
+      let total = 0;
+      EXAM_QUESTIONS.forEach(ex => {
+        ex.rubric.forEach(r => {
+          if (appState.examChecks[r.id]) total += r.pts;
+        });
+      });
+      return Math.min(20, Math.round(total * 100) / 100);
+    }
+
+    function renderDashboard() {
+      const streakEl = document.getElementById('streak-text');
+      if (streakEl) streakEl.textContent = `استریک: ${toFa(appState.streak || 1)} روز`;
+
+      const masteredFc = FLASHCARDS.filter(c => (appState.fcBoxes[c.id] || 1) === 3).length;
+      const fcRatio = masteredFc / FLASHCARDS.length;
+
+      const histValues = Object.values(appState.quizHistory);
+      const quizCorrect = histValues.filter(v => v.correct).length;
+      const quizRatio = histValues.length ? (quizCorrect / histValues.length) : 0;
+
+      const examScore = computeExamScore();
+      const examRatio = examScore / 20;
+
+      const overallPct = Math.round((fcRatio * 0.4 + quizRatio * 0.3 + examRatio * 0.3) * 100);
+
+      const circle = document.getElementById('overall-ring-circle');
+      if (circle) {
+        const circumference = 465;
+        circle.style.strokeDashoffset = String(circumference - (circumference * overallPct) / 100);
+      }
+      const pctEl = document.getElementById('overall-pct-text');
+      if (pctEl) pctEl.textContent = `${toFa(overallPct)}٪`;
+
+      const fcVal = document.getElementById('kpi-fc-val');
+      if (fcVal) fcVal.textContent = `${toFa(masteredFc)}/${toFa(FLASHCARDS.length)}`;
+
+      const qVal = document.getElementById('kpi-quiz-val');
+      if (qVal) qVal.textContent = `${toFa(Math.round(quizRatio * 100))}٪`;
+
+      const eVal = document.getElementById('kpi-exam-val');
+      if (eVal) eVal.textContent = `${formatPointsFa(examScore)}/۲۰`;
+
+      const barsHost = document.getElementById('lesson-bars-container');
+      if (barsHost) {
+        const stats = computeLessonStats();
+        barsHost.innerHTML = stats.map(s => {
+          const fillClass = s.mastery >= 70 ? 'sage' : s.mastery >= 35 ? '' : 'amber';
+          return `
+            <div class="lesson-row">
+              <div class="lesson-row-head">
+                <span>${s.title}</span>
+                <span>${toFa(s.mastery)}٪</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${fillClass}" style="width: ${s.mastery}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      renderLab();
+    }
+
+    function selectLab(labId) {
+      currentLab = labId;
+      document.querySelectorAll('#lab-selector .chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lab === labId);
+      });
+      renderLab();
+    }
+
+    function renderLab() {
+      const ids = ['v1', 'v2', 'v3', 'v4'];
+      ids.forEach(id => {
+        const panel = document.getElementById('lab-ctrl-' + id);
+        if (panel) panel.style.display = (id === currentLab) ? 'flex' : 'none';
+      });
+      if (currentLab === 'v1') {
+        const s = document.getElementById('lab-v1-slider');
+        updateLabV1(s ? s.value : 60);
+      } else if (currentLab === 'v2') {
+        const s = document.getElementById('lab-v2-slider');
+        updateLabV2(s ? s.value : 65);
+      } else if (currentLab === 'v3') {
+        const s = document.getElementById('lab-v3-slider');
+        updateLabV3(s ? s.value : 45);
+      } else {
+        const s = document.getElementById('lab-v4-slider');
+        updateLabV4(s ? s.value : 20);
+      }
+    }
+
+    function updateLabV1(val) {
+      const stage = document.getElementById('lab-svg-stage');
+      const readout = document.getElementById('lab-v1-readout');
+      const posLabel = document.getElementById('lab-v1-pos');
+      if (!stage || !readout) return;
+      const t = Number(val) / 100;
+      if (posLabel) posLabel.textContent = `t = ${t.toFixed(2)}`;
+
+      // Angle rays: Ox horizontal at y=170 from x=40; Oy at -40 deg from x=40,y=170
+      const ox = 40, oy = 170;
+      const px = ox + t * 280 * Math.cos(20 * Math.PI / 180);
+      const py = oy - t * 280 * Math.sin(20 * Math.PI / 180);
+      const dist = (t * 280 * Math.sin(20 * Math.PI / 180)) / 24; // normalized cm
+
+      // Projection onto Ox: (px, oy). Projection onto Oy (-40 deg):
+      const theta = 40 * Math.PI / 180;
+      const projLen = (px - ox) * Math.cos(theta) + (oy - py) * Math.sin(theta);
+      const kx = ox + projLen * Math.cos(theta);
+      const ky = oy - projLen * Math.sin(theta);
+
+      stage.innerHTML = makeSvg(`
+        <line x1="40" y1="170" x2="360" y2="170" stroke="var(--on-surface)" stroke-width="2.2"/>
+        <line x1="40" y1="170" x2="310" y2="-56" stroke="var(--on-surface)" stroke-width="2.2"/>
+        <line x1="40" y1="170" x2="350" y2="57" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="170" stroke="var(--secondary)" stroke-width="2"/>
+        <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${kx.toFixed(1)}" y2="${ky.toFixed(1)}" stroke="var(--secondary)" stroke-width="2"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="var(--primary)"/>
+        <circle cx="${px.toFixed(1)}" cy="170" r="3.5" fill="var(--secondary)"/>
+        <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="3.5" fill="var(--secondary)"/>
+        <text x="26" y="175" fill="var(--on-surface)" font-size="13">O</text>
+        <text x="${(px + 6).toFixed(1)}" y="${(py - 8).toFixed(1)}" fill="var(--primary)" font-size="13" font-weight="700">P</text>
+        <text x="${(px - 4).toFixed(1)}" y="186" fill="var(--secondary)" font-size="12">H</text>
+        <text x="${(kx - 14).toFixed(1)}" y="${(ky - 4).toFixed(1)}" fill="var(--secondary)" font-size="12">K</text>
+      `, 380, 200);
+
+      readout.innerHTML = `
+        <strong>کشف شما:</strong> با حرکت نقطه <span dir="ltr" class="math-ltr">P</span> روی نیمساز، هر دو عمود با هم تغییر می‌کنند اما همیشه دقیقاً برابرند:<br>
+        <span dir="ltr" class="math-ltr">PH = ${dist.toFixed(2)} cm</span> &nbsp;|&nbsp; <span dir="ltr" class="math-ltr">PK = ${dist.toFixed(2)} cm</span> &nbsp;⇒&nbsp; <strong style="color: var(--secondary);">PH = PK</strong>
+      `;
+    }
+
+    function updateLabV2(val) {
+      const stage = document.getElementById('lab-svg-stage');
+      const readout = document.getElementById('lab-v2-readout');
+      const rLabel = document.getElementById('lab-v2-r');
+      if (!stage || !readout) return;
+      const rUnits = Number(val) / 10; // AB = 10 units => half = 5.0
+      if (rLabel) rLabel.textContent = `r = ${rUnits.toFixed(1)}`;
+      const rPx = rUnits * 20; // AB = 200px (from x=90 to x=290)
+      const intersects = rUnits > 5.0;
+      const tangent = Math.abs(rUnits - 5.0) < 0.05;
+
+      let bisectorSvg = '';
+      if (intersects) {
+        const dy = Math.sqrt(rPx * rPx - 100 * 100);
+        bisectorSvg = `
+          <line x1="190" y1="${(105 - dy - 12).toFixed(1)}" x2="190" y2="${(105 + dy + 12).toFixed(1)}" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,4"/>
+          <circle cx="190" cy="${(105 - dy).toFixed(1)}" r="4.5" fill="var(--tertiary)"/>
+          <circle cx="190" cy="${(105 + dy).toFixed(1)}" r="4.5" fill="var(--tertiary)"/>
+        `;
+      }
+
+      stage.innerHTML = makeSvg(`
+        <line x1="90" y1="105" x2="290" y2="105" stroke="var(--on-surface)" stroke-width="2.4"/>
+        <circle cx="90" cy="105" r="${rPx.toFixed(1)}" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="290" cy="105" r="${rPx.toFixed(1)}" fill="none" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4,3"/>
+        ${bisectorSvg}
+        <circle cx="90" cy="105" r="4" fill="var(--on-surface)"/>
+        <circle cx="290" cy="105" r="4" fill="var(--on-surface)"/>
+        <text x="76" y="109" fill="var(--on-surface)" font-size="13">A</text>
+        <text x="298" y="109" fill="var(--on-surface)" font-size="13">B</text>
+      `, 380, 210);
+
+      if (intersects) {
+        readout.innerHTML = `<strong style="color: var(--secondary);">تقاطع موفق!</strong> چون <span dir="ltr" class="math-ltr">${rUnits.toFixed(1)} &gt; 5.0</span> است، دو کمان در دو نقطه متمایز قطع می‌شوند و عمودمنصف رسم می‌گردد.`;
+      } else if (tangent) {
+        readout.innerHTML = `<strong style="color: var(--warning-text);">مماس در یک نقطه!</strong> با <span dir="ltr" class="math-ltr">r = AB/2 = 5.0</span> دو دایره فقط در وسط پاره‌خط به هم می‌رسند و خط عمود تعیین نمی‌شود.`;
+      } else {
+        readout.innerHTML = `<strong style="color: var(--error);">عدم تقاطع!</strong> چون <span dir="ltr" class="math-ltr">${rUnits.toFixed(1)} &lt; 5.0</span> است، کمان‌ها اصلاً به هم نمی‌رسند.`;
+      }
+    }
+
+    function updateLabV3(val) {
+      const stage = document.getElementById('lab-svg-stage');
+      const readout = document.getElementById('lab-v3-readout');
+      const posLabel = document.getElementById('lab-v3-pos');
+      if (!stage || !readout) return;
+      const ratio = Number(val) / 100; // AD / AB
+      if (posLabel) posLabel.textContent = `${val}%`;
+
+      const ax = 190, ay = 20, bx = 65, by = 180, cx = 315, cy = 180;
+      const dx = ax + ratio * (bx - ax);
+      const dy = ay + ratio * (by - ay);
+      const ex = ax + ratio * (cx - ax);
+      const ey = ay + ratio * (cy - ay);
+
+      const adDb = ratio / (1 - ratio);
+      stage.innerHTML = makeSvg(`
+        <polygon points="${ax},${ay} ${bx},${by} ${cx},${cy}" fill="none" stroke="var(--on-surface)" stroke-width="2.2"/>
+        <line x1="${dx.toFixed(1)}" y1="${dy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="186" y="14" fill="var(--on-surface)" font-size="12">A</text>
+        <text x="50" y="188" fill="var(--on-surface)" font-size="12">B</text>
+        <text x="320" y="188" fill="var(--on-surface)" font-size="12">C</text>
+        <text x="${(dx - 16).toFixed(1)}" y="${dy.toFixed(1)}" fill="var(--primary)" font-size="12">D</text>
+        <text x="${(ex + 8).toFixed(1)}" y="${ey.toFixed(1)}" fill="var(--primary)" font-size="12">E</text>
+      `, 380, 200);
+
+      readout.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+          <span>تالس جزء‌به‌جزء: <span dir="ltr" class="math-ltr">AD/DB = AE/EC = ${adDb.toFixed(2)}</span></span>
+          <span>تعمیم تالس (خط موازی): <span dir="ltr" class="math-ltr">DE/BC = AD/AB = ${ratio.toFixed(2)}</span></span>
+          <span style="color: var(--error); font-weight: 700;">می‌بینید که ${adDb.toFixed(2)} ≠ ${ratio.toFixed(2)} است! پس هرگز AD/DB را برابر DE/BC نگذارید.</span>
+        </div>
+      `;
+    }
+
+    function updateLabV4(val) {
+      const stage = document.getElementById('lab-svg-stage');
+      const readout = document.getElementById('lab-v4-readout');
+      const kLabel = document.getElementById('lab-v4-k');
+      if (!stage || !readout) return;
+      const k = Number(val) / 10;
+      if (kLabel) kLabel.textContent = `k = ${k.toFixed(1)}`;
+      const baseW = 48;
+      const bigW = baseW * k;
+
+      stage.innerHTML = makeSvg(`
+        <rect x="25" y="${175 - baseW}" width="${baseW}" height="${baseW}" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="130" y="${175 - bigW}" width="${bigW.toFixed(1)}" height="${bigW.toFixed(1)}" fill="var(--surface-sage)" stroke="var(--secondary)" stroke-width="2.2"/>
+        <text x="49" y="192" text-anchor="middle" fill="var(--primary)" font-size="11">ضلع = 1</text>
+        <text x="${(130 + bigW / 2).toFixed(1)}" y="192" text-anchor="middle" fill="var(--secondary)" font-size="11">ضلع = ${k.toFixed(1)}</text>
+      `, 360, 200);
+
+      readout.innerHTML = `
+        با ضریب تشابه <span dir="ltr" class="math-ltr">k = ${k.toFixed(1)}</span>:<br>
+        • نسبت محیط‌ها = <strong style="color: var(--primary);"><span dir="ltr" class="math-ltr">${k.toFixed(1)}</span> برابر</strong><br>
+        • نسبت مساحت‌ها = <strong style="color: var(--secondary);"><span dir="ltr" class="math-ltr">${(k * k).toFixed(2)}</span> برابر (k²)</strong>
+      `;
+    }
+
+    /* =========================================================
+       5. LEITNER FLASHCARDS (24 CARDS)
+       ========================================================= */
+    function getFilteredCards() {
+      return fcOrder.map(idx => FLASHCARDS[idx]).filter(card => {
+        if (fcFilter === 'ch1' && card.ch !== 1) return false;
+        if (fcFilter === 'ch2' && card.ch !== 2) return false;
+        if (fcDueOnly && (appState.fcBoxes[card.id] || 1) === 3) return false;
+        return true;
+      });
+    }
+
+    function setFcFilter(f) {
+      fcFilter = f;
+      fcPos = 0;
+      fcFlipped = false;
+      document.querySelectorAll('[data-fc-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fcFilter === f);
+      });
+      renderFlashcards();
+    }
+
+    function toggleFcDueOnly() {
+      fcDueOnly = !fcDueOnly;
+      fcPos = 0;
+      fcFlipped = false;
+      const btn = document.getElementById('fc-due-toggle');
+      if (btn) btn.classList.toggle('active', fcDueOnly);
+      renderFlashcards();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+      }
+      fcPos = 0;
+      fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const host = document.getElementById('fc-stage-container');
+      const cardEl = host ? host.querySelector('.fc-card') : null;
+      if (cardEl) cardEl.classList.toggle('flipped', fcFlipped);
+    }
+
+    function rateFlashcard(cardId, action) {
+      const currentBox = appState.fcBoxes[cardId] || 1;
+      if (action === 'again') appState.fcBoxes[cardId] = 1;
+      else if (action === 'almost') appState.fcBoxes[cardId] = Math.min(3, currentBox + 1);
+      else appState.fcBoxes[cardId] = 3;
+      saveState();
+      nextFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      fcPos = (fcPos - 1 + list.length) % list.length;
+      fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredCards();
+      if (!list.length) {
+        renderFlashcards();
+        return;
+      }
+      fcPos = (fcPos + 1) % list.length;
+      fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function openDueFlashcards() {
+      fcDueOnly = true;
+      fcFilter = 'all';
+      fcPos = 0;
+      fcFlipped = false;
+      const dueBtn = document.getElementById('fc-due-toggle');
+      if (dueBtn) dueBtn.classList.add('active');
+      document.querySelectorAll('[data-fc-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fcFilter === 'all');
+      });
+      switchTab('flashcards');
+    }
+
+    function renderFlashcards() {
+      const host = document.getElementById('fc-stage-container');
+      const badge = document.getElementById('fc-counter-badge');
+      const bar = document.getElementById('fc-progress-bar');
+      if (!host) return;
+
+      const list = getFilteredCards();
+      if (!list.length) {
+        if (badge) badge.textContent = `۰ کارت`;
+        if (bar) bar.style.width = `100%`;
+        host.innerHTML = `
+          <div class="empty-state">
+            <p><strong>تبریک!</strong> هیچ کارتی با فیلتر فعلی برای مرور باقی نمانده است.</p>
+            <button type="button" class="btn btn-primary" onclick="toggleFcDueOnly()">نمایش همه کارت‌ها</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (fcPos >= list.length) fcPos = 0;
+      const card = list[fcPos];
+      const box = appState.fcBoxes[card.id] || 1;
+      const lessonObj = LESSONS.find(l => l.id === card.lesson);
+
+      if (badge) badge.textContent = `کارت ${toFa(fcPos + 1)} از ${toFa(list.length)}`;
+      if (bar) bar.style.width = `${Math.round(((fcPos + 1) / list.length) * 100)}%`;
+
+      const boxBadge = box === 3 ? 'جعبه ۳ (مسلط)' : box === 2 ? 'جعبه ۲ (در حال تثبیت)' : 'جعبه ۱ (نیازمند مرور)';
+      const boxClass = box === 3 ? 'sage' : box === 2 ? '' : 'amber';
+
+      host.innerHTML = `
+        <div id="active-fc-card" class="fc-card ${fcFlipped ? 'flipped' : ''}" onclick="flipFlashcard()">
+          <div class="fc-face fc-front">
+            <div class="fc-meta">
+              <span class="badge">${lessonObj ? lessonObj.title : ''}</span>
+              <span class="badge ${boxClass}">${boxBadge}</span>
+            </div>
+            <p class="fc-question">${card.q}</p>
+            ${card.svg ? `<div class="fc-diagram">${card.svg}</div>` : ''}
+            <div style="text-align:center;">
+              <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); flipFlashcard()">نمایش پاسخ و تله امتحانی ↻</button>
+            </div>
+          </div>
+          <div class="fc-face fc-back" onclick="event.stopPropagation()">
+            <div class="fc-meta">
+              <span class="badge sage">صفحه کتاب: ${toFa(card.page)}</span>
+              <button type="button" class="btn" onclick="flipFlashcard()">↺ بازگشت به روی کارت</button>
+            </div>
+            <div class="fc-answer">${card.a}</div>
+            <div class="trap-box">⚠️ تله امتحانی: ${card.trap}</div>
+            <div class="fc-leitner-row">
+              <button type="button" class="btn btn-danger" onclick="rateFlashcard('${card.id}', 'again')">هنوز نه ← جعبه ۱</button>
+              <button type="button" class="btn btn-warning" onclick="rateFlashcard('${card.id}', 'almost')">تقریباً ← جعبه بعدی</button>
+              <button type="button" class="btn btn-secondary" onclick="rateFlashcard('${card.id}', 'mastered')">کاملاً مسلط ← جعبه ۳</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       6. INTERLEAVED QUIZ + METACOGNITION
+       ========================================================= */
+    function buildQuizList(mode) {
+      let items = [];
+      if (mode === 'diagnostic') items = QUIZ_BANK.filter(q => q.diagnostic);
+      else if (mode === 'ch1') items = QUIZ_BANK.filter(q => q.ch === 1);
+      else if (mode === 'ch2') items = QUIZ_BANK.filter(q => q.ch === 2);
+      else if (mode === 'errorlab') items = QUIZ_BANK.filter(q => q.errorLab);
+      else {
+        items = [...QUIZ_BANK];
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+      }
+      return items;
+    }
+
+    function setQuizMode(mode) {
+      quizMode = mode;
+      quizList = buildQuizList(mode);
+      quizIndex = 0;
+      pendingOption = null;
+      pendingConfidence = 'medium';
+      quizAnsweredCurrent = false;
+      document.querySelectorAll('[data-qmode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.qmode === mode);
+      });
+      renderQuizQuestion();
+    }
+
+    function startQuickQuiz(mode) {
+      setQuizMode(mode);
+      switchTab('quiz');
+    }
+
+    function chooseQuizOption(optIdx) {
+      if (quizAnsweredCurrent) return;
+      pendingOption = optIdx;
+      renderQuizQuestion();
+    }
+
+    function chooseConfidence(level) {
+      if (quizAnsweredCurrent) return;
+      pendingConfidence = level;
+      renderQuizQuestion();
+    }
+
+    function submitQuizAnswer() {
+      if (pendingOption === null || quizAnsweredCurrent) return;
+      const q = quizList[quizIndex];
+      const isCorrect = pendingOption === q.correct;
+      const isTrap = !isCorrect && pendingConfidence === 'high';
+
+      appState.quizHistory[q.id] = {
+        selected: pendingOption,
+        confidence: pendingConfidence,
+        correct: isCorrect,
+        isTrap: isTrap
+      };
+
+      // Update traps list cleanly without duplicates
+      appState.traps = appState.traps.filter(t => t.id !== q.id);
+      if (isTrap) {
+        appState.traps.push({
+          id: q.id,
+          lesson: q.lesson,
+          prompt: q.prompt,
+          chosenText: q.options[pendingOption],
+          correctText: q.options[q.correct],
+          explain: q.explain
+        });
+      }
+
+      quizAnsweredCurrent = true;
+      saveState();
+      renderQuizQuestion();
+    }
+
+    function goQuizStep(delta) {
+      if (!quizList.length) return;
+      quizIndex = (quizIndex + delta + quizList.length) % quizList.length;
+      pendingOption = null;
+      pendingConfidence = 'medium';
+      quizAnsweredCurrent = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      if (!quizList.length) quizList = buildQuizList(quizMode);
+      const host = document.getElementById('quiz-card-host');
+      const badge = document.getElementById('quiz-progress-badge');
+      if (!host) return;
+
+      const q = quizList[quizIndex];
+      const lessonObj = LESSONS.find(l => l.id === q.lesson);
+      if (badge) badge.textContent = `سؤال ${toFa(quizIndex + 1)} از ${toFa(quizList.length)}`;
+
+      const saved = quizAnsweredCurrent ? appState.quizHistory[q.id] : null;
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = 'option-btn';
+        if (saved) {
+          if (idx === q.correct) cls += ' correct';
+          else if (idx === saved.selected && !saved.correct) cls += ' wrong';
+        } else if (pendingOption === idx) {
+          cls += ' selected';
+        }
+        return `<button type="button" class="${cls}" ${saved ? 'disabled' : ''} onclick="chooseQuizOption(${idx})"><span>${toFa(idx + 1)})</span> <span>${opt}</span></button>`;
+      }).join('');
+
+      const confHtml = !saved ? `
+        <div class="confidence-box">
+          <div style="font-weight: 700; font-size: 0.92rem;">قبل از ثبت نهایی، چقدر از پاسخت مطمئنی؟</div>
+          <div class="conf-grid">
+            <button type="button" class="conf-btn ${pendingConfidence === 'low' ? 'active' : ''}" onclick="chooseConfidence('low')">🎲 حدسی</button>
+            <button type="button" class="conf-btn ${pendingConfidence === 'medium' ? 'active' : ''}" onclick="chooseConfidence('medium')">🤔 نسبتاً مطمئن</button>
+            <button type="button" class="conf-btn ${pendingConfidence === 'high' ? 'active' : ''}" onclick="chooseConfidence('high')">💯 کاملاً مطمئن</button>
+          </div>
+          <button type="button" class="btn btn-primary" ${pendingOption === null ? 'disabled' : ''} onclick="submitQuizAnswer()">ثبت پاسخ و بررسی</button>
+        </div>
+      ` : `
+        <div class="feedback-box ${saved.correct ? 'ok' : 'bad'}">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <strong>${saved.correct ? '✅ آفرین! پاسخ درست است' : '❌ پاسخ نادرست بود'}</strong>
+            ${saved.isTrap ? '<span class="badge rose">🚨 تله ذهنی ثبت شد (اطمینان بالا + پاسخ غلط)</span>' : ''}
+          </div>
+          <div>${q.explain}</div>
+        </div>
+      `;
+
+      host.innerHTML = `
+        <div class="fc-meta">
+          <span class="badge">${lessonObj ? lessonObj.title : ''}</span>
+          ${q.errorLab ? '<span class="badge amber">🧪 آزمایشگاه خطایابی</span>' : ''}
+        </div>
+        <div class="${q.svg ? 'quiz-split' : ''}">
+          <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+            <div style="font-size: 1.05rem; font-weight: 700;">${q.prompt}</div>
+            <div class="quiz-options">${optionsHtml}</div>
+          </div>
+          ${q.svg ? `<div class="fc-diagram">${q.svg}</div>` : ''}
+        </div>
+        ${confHtml}
+        <div style="display:flex; justify-content:space-between; gap: var(--space-sm);">
+          <button type="button" class="btn" onclick="goQuizStep(-1)">→ سؤال قبلی</button>
+          <button type="button" class="btn btn-secondary" onclick="goQuizStep(1)">سؤال بعدی ←</button>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       7. 20-POINT EXAM SIMULATOR
+       ========================================================= */
+    function updateTimerDisplay() {
+      const el = document.getElementById('exam-timer-display');
+      if (!el) return;
+      const mins = Math.floor(appState.examSecondsLeft / 60);
+      const secs = appState.examSecondsLeft % 60;
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function toggleExamTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerRunning) {
+        clearInterval(timerIntervalId);
+        timerRunning = false;
+        if (btn) btn.textContent = '▶ ادامه زمان‌سنج';
+        saveState();
+      } else {
+        timerRunning = true;
+        if (btn) btn.textContent = '⏸ توقف موقت';
+        timerIntervalId = setInterval(() => {
+          if (appState.examSecondsLeft > 0) {
+            appState.examSecondsLeft -= 1;
+            updateTimerDisplay();
+            if (appState.examSecondsLeft % 15 === 0) saveState();
+          } else {
+            clearInterval(timerIntervalId);
+            timerRunning = false;
+            if (btn) btn.textContent = '⏰ پایان زمان';
+            saveState();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetExamTimer() {
+      clearInterval(timerIntervalId);
+      timerRunning = false;
+      appState.examSecondsLeft = 5400;
+      updateTimerDisplay();
+      const btn = document.getElementById('timer-toggle-btn');
+      if (btn) btn.textContent = '▶ شروع زمان‌سنج';
+      saveState();
+    }
+
+    function updateExamNote(exId, val) {
+      appState.examNotes[exId] = val;
+      saveState();
+    }
+
+    function toggleExamRubric(exId) {
+      appState.examOpenRubrics[exId] = !appState.examOpenRubrics[exId];
+      const box = document.getElementById('rubric-' + exId);
+      if (box) box.classList.toggle('open', !!appState.examOpenRubrics[exId]);
+      saveState();
+    }
+
+    function toggleRubricCheck(rubricId, checked) {
+      appState.examChecks[rubricId] = checked;
+      saveState();
+      const scoreEl = document.getElementById('exam-total-score');
+      if (scoreEl) scoreEl.textContent = `نمره خودارزیابی: ${formatPointsFa(computeExamScore())} از ۲۰`;
+    }
+
+    function renderExam() {
+      updateTimerDisplay();
+      const scoreEl = document.getElementById('exam-total-score');
+      if (scoreEl) scoreEl.textContent = `نمره خودارزیابی: ${formatPointsFa(computeExamScore())} از ۲۰`;
+
+      const host = document.getElementById('exam-questions-host');
+      if (!host) return;
+
+      host.innerHTML = EXAM_QUESTIONS.map(ex => {
+        const isOpen = !!appState.examOpenRubrics[ex.id];
+        const noteVal = appState.examNotes[ex.id] || '';
+        const rubricHtml = ex.rubric.map(r => `
+          <label class="rubric-item">
+            <input type="checkbox" ${appState.examChecks[r.id] ? 'checked' : ''} onchange="toggleRubricCheck('${r.id}', this.checked)">
+            <span>${r.text}</span>
+          </label>
+        `).join('');
+
+        return `
+          <article class="panel exam-q-card">
+            <div class="exam-q-head">
+              <strong>${ex.title}</strong>
+              <span class="badge">${ex.ch}</span>
+            </div>
+            <div class="${ex.svg ? 'quiz-split' : ''}">
+              <div>
+                <p style="margin-top:0;">${ex.prompt}</p>
+                <label for="note-${ex.id}" class="field-label">پیش‌نویس راه‌حل شما (ذخیره خودکار):</label>
+                <textarea id="note-${ex.id}" class="exam-textarea" rows="3" oninput="updateExamNote('${ex.id}', this.value)">${noteVal.replace(/</g, '&lt;')}</textarea>
+              </div>
+              ${ex.svg ? `<div class="fc-diagram">${ex.svg}</div>` : ''}
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="toggleExamRubric('${ex.id}')">📋 نمایش کلید و ریزبارم</button>
+            </div>
+            <div id="rubric-${ex.id}" class="rubric-box ${isOpen ? 'open' : ''}">
+              <strong>تیک خودارزیابی گام‌های کلید:</strong>
+              ${rubricHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       8. PROGRESS REPORT, EXPORT & CONTACT PORTFOLIO
+       ========================================================= */
+    function buildReportPlainText() {
+      const stats = computeLessonStats();
+      const masteredFc = FLASHCARDS.filter(c => (appState.fcBoxes[c.id] || 1) === 3).length;
+      const examScore = computeExamScore();
+      const lines = [
+        `📊 گزارش پیشرفت هندسه (۱) دهم — فصل ۱ و ۲`,
+        `استریک مطالعه: ${toFa(appState.streak || 1)} روز | فلش‌کارت مسلط: ${toFa(masteredFc)} از ${toFa(FLASHCARDS.length)} | نمره شبیه‌ساز ۲۰ نمره‌ای: ${formatPointsFa(examScore)} از ۲۰`,
+        ``,
+        `وضعیت ۶ درس:`
+      ];
+      stats.forEach(s => {
+        lines.push(`• ${s.title}: تسلط ${toFa(s.mastery)}٪ (آزمونک: ${toFa(s.correctCount)}/${toFa(s.answeredCount)} درست)`);
+      });
+      lines.push(``);
+      if (appState.traps.length) {
+        lines.push(`🚨 تله‌های ذهنی ثبت‌شده (${toFa(appState.traps.length)} مورد):`);
+        appState.traps.forEach((t, i) => {
+          const cleanPrompt = t.prompt.replace(/<[^>]+>/g, '');
+          lines.push(`${toFa(i + 1)}) ${cleanPrompt}`);
+        });
+      } else {
+        lines.push(`✅ هنوز تله ذهنی (اطمینان بالا + پاسخ غلط) ثبت نشده است.`);
+      }
+      lines.push(``);
+      lines.push(`مدرس: محمد مهدی شفیقی | مؤسسه: ${appState.contact.institute} | تماس: ${appState.contact.messenger}`);
+      return lines.join('\n');
+    }
+
+    function renderReport() {
+      const stats = computeLessonStats();
+      const listEl = document.getElementById('report-lessons-list');
+      if (listEl) {
+        listEl.innerHTML = stats.map(s => `
+          <div class="lesson-row">
+            <div class="lesson-row-head">
+              <span>${s.title}</span>
+              <span>تسلط ${toFa(s.mastery)}٪ (دقت تست: ${toFa(s.quizPct)}٪)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${s.mastery >= 70 ? 'sage' : ''}" style="width:${s.mastery}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const box1 = FLASHCARDS.filter(c => (appState.fcBoxes[c.id] || 1) === 1).length;
+      const box2 = FLASHCARDS.filter(c => appState.fcBoxes[c.id] === 2).length;
+      const box3 = FLASHCARDS.filter(c => appState.fcBoxes[c.id] === 3).length;
+      const examScore = computeExamScore();
+      const summaryEl = document.getElementById('report-summary-stats');
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="readout-box">جعبه ۱ (نیازمند مرور): <strong>${toFa(box1)} کارت</strong></div>
+          <div class="readout-box">جعبه ۲ (در حال تثبیت): <strong>${toFa(box2)} کارت</strong></div>
+          <div class="readout-box">جعبه ۳ (کاملاً مسلط): <strong>${toFa(box3)} کارت</strong></div>
+          <div class="readout-box">نمره خودارزیابی شبیه‌ساز: <strong>${formatPointsFa(examScore)} از ۲۰</strong></div>
+        `;
+      }
+
+      const trapsEl = document.getElementById('report-traps-list');
+      if (trapsEl) {
+        if (!appState.traps.length) {
+          trapsEl.innerHTML = `<div class="empty-state">هنوز هیچ تله ذهنی (پاسخ غلط با اطمینان کامل) ثبت نشده است.</div>`;
+        } else {
+          trapsEl.innerHTML = appState.traps.map(t => `
+            <div class="trap-box">
+              <div><strong>سؤال:</strong> ${t.prompt}</div>
+              <div style="margin-top:0.3rem;">انتخاب شما: ${t.chosenText} &nbsp;|&nbsp; پاسخ درست: ${t.correctText}</div>
+              <div style="margin-top:0.3rem; font-weight:400;">${t.explain}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+      const preview = document.getElementById('report-export-preview');
+      if (preview) preview.value = buildReportPlainText();
+    }
+
+    function printReport() {
+      window.print();
+    }
+
+    function copyReportText() {
+      const text = buildReportPlainText();
+      const msg = document.getElementById('report-action-msg');
+      const preview = document.getElementById('report-export-preview');
+      if (preview) preview.value = text;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+          if (msg) msg.textContent = '✅ گزارش کامل در کلیپ‌بورد کپی شد و آماده ارسال به مدرس است.';
+        }).catch(() => {
+          if (preview) { preview.select(); }
+          if (msg) msg.textContent = 'متن گزارش در کادر زیر انتخاب شد؛ آن را کپی کنید.';
+        });
+      } else {
+        if (preview) { preview.select(); }
+        if (msg) msg.textContent = 'متن گزارش در کادر زیر آماده کپی است.';
+      }
+    }
+
+    function resetAllProgress(btn) {
+      const msg = document.getElementById('report-action-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '⚠️ برای پاک‌سازی قطعی دوباره کلیک کنید';
+        if (msg) msg.textContent = 'برای تأیید پاک‌سازی کل تاریخچه مطالعه، دکمه را مجدداً بزنید.';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '🗑️ ریست تاریخچه';
+      const keepTheme = appState.theme;
+      const keepContact = appState.contact;
+      appState = {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        theme: keepTheme,
+        contact: keepContact,
+        lastDate: new Date().toISOString().slice(0, 10)
+      };
+      saveState();
+      renderDashboard();
+      renderReport();
+      if (msg) msg.textContent = '✅ تمام سوابق آزمونک، فلش‌کارت و نمره شبیه‌ساز ریست شد.';
+    }
+
+    function renderContactForm() {
+      const m = document.getElementById('contact-messenger');
+      const e = document.getElementById('contact-email');
+      const i = document.getElementById('contact-institute');
+      const p = document.getElementById('contact-portfolio');
+      if (m) m.value = appState.contact.messenger;
+      if (e) e.value = appState.contact.email;
+      if (i) i.value = appState.contact.institute;
+      if (p) p.value = appState.contact.portfolio;
+    }
+
+    function saveContactInfo(showNotice) {
+      const m = document.getElementById('contact-messenger');
+      const e = document.getElementById('contact-email');
+      const i = document.getElementById('contact-institute');
+      const p = document.getElementById('contact-portfolio');
+      if (m) appState.contact.messenger = m.value.trim();
+      if (e) appState.contact.email = e.value.trim();
+      if (i) appState.contact.institute = i.value.trim();
+      if (p) appState.contact.portfolio = p.value.trim();
+      saveState();
+      if (showNotice) {
+        const msg = document.getElementById('contact-save-msg');
+        if (msg) msg.textContent = '✅ اطلاعات تماس با موفقیت ذخیره شد.';
+      }
+    }
+
+    /* =========================================================
+       9. KEYBOARD SHORTCUTS & INITIALIZATION
+       ========================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (currentTab !== 'flashcards') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        prevFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        nextFlashcard();
+      }
+    });
+
+    async function initApp() {
+      await loadState();
+      applyTheme();
+      quizList = buildQuizList('diagnostic');
+      renderDashboard();
+      renderFlashcards();
+      renderQuizQuestion();
+      renderExam();
+      renderReport();
+      renderContactForm();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
